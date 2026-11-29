@@ -1,10 +1,168 @@
 {
-  "timestamp": "2026-11-29T13:40:00.196449-04:00",
+  "timestamp": "2026-11-29T15:30:57.060192-04:00",
   "stake": 0.5,
   "days_back": 90,
   "min_edge": 0.04,
   "n_historical_games": 492,
   "games_analyzed": [
+    {
+      "game": "VAN @ BOS",
+      "home": "BOS",
+      "away": "VAN",
+      "start_time": "2026-11-29T22:00:00Z",
+      "model_probs": {
+        "home_win_prob": 0.7001796984420517,
+        "away_win_prob": 0.29982030155794825,
+        "expected_total": 6.542432164124691,
+        "over_prob": 0.5032265696307059,
+        "under_prob": 0.4967734303692941,
+        "home_cover_prob": 0.5125657641187362,
+        "away_cover_prob": 0.4874342358812638,
+        "total_line": 6.5,
+        "spread_line": -1.5,
+        "n_games": 50,
+        "avg_similarity": 0.7351925366151286,
+        "confidence": 0.3,
+        "raw_confidence": 0.33005970573920007,
+        "raw_home_win_prob": 0.5184242288942141,
+        "raw_over_prob": 0.5047308748483195,
+        "goal_distribution": {
+          "1": 0.04,
+          "2": 0.04,
+          "3": 0.08,
+          "4": 0.06,
+          "5": 0.12,
+          "6": 0.1,
+          "7": 0.2,
+          "8": 0.12,
+          "9": 0.14,
+          "11": 0.08,
+          "12": 0.02
+        },
+        "ml_data_weight": 0.95
+      },
+      "market_probs": {
+        "home_win_prob": 0.7179705215419501,
+        "away_win_prob": 0.2820294784580499,
+        "over_prob": 0.5043297540699688,
+        "under_prob": 0.4956702459300312,
+        "spread_home_cover_prob": 0.5173641257162701,
+        "total_line": 6.5,
+        "spread_line": -1.5,
+        "n_books_ml": 1,
+        "n_books_total": 1,
+        "n_books_spread": 1
+      },
+      "blended_probs": {
+        "home_win_prob": 0.6672817854320657,
+        "away_win_prob": 0.33271821456793427,
+        "over_prob": 0.4890784451356285,
+        "under_prob": 0.5109215548643715,
+        "home_cover_prob": 0.4998013923471024,
+        "away_cover_prob": 0.33271821456793427,
+        "expected_total": 6.542432164124691,
+        "model_confidence": 0.3,
+        "ml_data_weight": 0.95,
+        "effective_model_weight": 0.2711226659650572,
+        "ml_model_weight": 0.4824663200680437
+      },
+      "n_similar": 50,
+      "n_bets": 0,
+      "context_indicators": {
+        "fatigue": [],
+        "goalie": [
+          {
+            "team": "BOS",
+            "type": "cold",
+            "value": 0.879,
+            "severity": "negative"
+          }
+        ],
+        "injuries": [],
+        "splits": [],
+        "advanced": []
+      },
+      "goalie_matchup": {
+        "home": {
+          "name": "Jeremy Swayman",
+          "quality_score": 50.8,
+          "recent_save_pct": 0.879,
+          "recent_gaa": 3.18,
+          "recent_quality_starts": 4
+        },
+        "away": {
+          "name": "Thatcher Demko",
+          "quality_score": 47.9,
+          "recent_save_pct": 0.9,
+          "recent_gaa": 3.0,
+          "recent_quality_starts": 0
+        }
+      },
+      "team_splits": {
+        "home": {
+          "games": 10,
+          "wins": 5,
+          "losses": 5,
+          "ot_losses": 0,
+          "win_pct": 0.5,
+          "goals_for": 32,
+          "goals_against": 37,
+          "gf_pg": 3.2,
+          "ga_pg": 3.7,
+          "goal_diff": -0.5
+        },
+        "away": {
+          "games": 10,
+          "wins": 3,
+          "losses": 7,
+          "ot_losses": 0,
+          "win_pct": 0.3,
+          "goals_for": 27,
+          "goals_against": 42,
+          "gf_pg": 2.7,
+          "ga_pg": 4.2,
+          "goal_diff": -1.5
+        }
+      },
+      "injuries": {
+        "home": {
+          "impact_score": 0,
+          "key_injuries": [],
+          "total_injuries": 0,
+          "positions_affected": {},
+          "injury_details": []
+        },
+        "away": {
+          "impact_score": 0,
+          "key_injuries": [],
+          "total_injuries": 0,
+          "positions_affected": {},
+          "injury_details": []
+        }
+      },
+      "advanced_stats": {
+        "home": {
+          "xGF_per_60": 0.0,
+          "xGA_per_60": 0.0,
+          "xGF_pct": 84.20382165605096,
+          "corsi_pct": 50.0,
+          "fenwick_pct": 50.0,
+          "shooting_pct": 0.0,
+          "save_pct": 0.9,
+          "pdo": 100.0
+        },
+        "away": {
+          "xGF_per_60": 0.0,
+          "xGA_per_60": 0.0,
+          "xGF_pct": 92.22283507997794,
+          "corsi_pct": 50.0,
+          "fenwick_pct": 50.0,
+          "shooting_pct": 0.0,
+          "save_pct": 0.9,
+          "pdo": 100.0
+        }
+      }
+    },
     {
       "game": "MIN @ CHI",
       "home": "CHI",
@@ -167,165 +325,8 @@
           "save_pct": 0.9,
           "pdo": 100.0
         }
-      }
-    },
-    {
-      "game": "VAN @ BOS",
-      "home": "BOS",
-      "away": "VAN",
-      "start_time": "2026-11-29T22:00:00Z",
-      "model_probs": {
-        "home_win_prob": 0.7001796984420517,
-        "away_win_prob": 0.29982030155794825,
-        "expected_total": 6.542432164124691,
-        "over_prob": 0.5032265696307059,
-        "under_prob": 0.4967734303692941,
-        "home_cover_prob": 0.5125657641187362,
-        "away_cover_prob": 0.4874342358812638,
-        "total_line": 6.5,
-        "spread_line": -1.5,
-        "n_games": 50,
-        "avg_similarity": 0.7351925366151286,
-        "confidence": 0.3,
-        "raw_confidence": 0.33005970573920007,
-        "raw_home_win_prob": 0.5184242288942141,
-        "raw_over_prob": 0.5047308748483195,
-        "goal_distribution": {
-          "1": 0.04,
-          "2": 0.04,
-          "3": 0.08,
-          "4": 0.06,
-          "5": 0.12,
-          "6": 0.1,
-          "7": 0.2,
-          "8": 0.12,
-          "9": 0.14,
-          "11": 0.08,
-          "12": 0.02
-        },
-        "ml_data_weight": 0.95
       },
-      "market_probs": {
-        "home_win_prob": 0.7179705215419501,
-        "away_win_prob": 0.2820294784580499,
-        "over_prob": 0.5043297540699688,
-        "under_prob": 0.4956702459300312,
-        "spread_home_cover_prob": 0.5173641257162701,
-        "total_line": 6.5,
-        "spread_line": -1.5,
-        "n_books_ml": 1,
-        "n_books_total": 1,
-        "n_books_spread": 1
-      },
-      "blended_probs": {
-        "home_win_prob": 0.6672817854320657,
-        "away_win_prob": 0.33271821456793427,
-        "over_prob": 0.4890784451356285,
-        "under_prob": 0.5109215548643715,
-        "home_cover_prob": 0.4998013923471024,
-        "away_cover_prob": 0.33271821456793427,
-        "expected_total": 6.542432164124691,
-        "model_confidence": 0.3,
-        "ml_data_weight": 0.95,
-        "effective_model_weight": 0.2711226659650572,
-        "ml_model_weight": 0.4824663200680437
-      },
-      "n_similar": 50,
-      "n_bets": 0,
-      "context_indicators": {
-        "fatigue": [],
-        "goalie": [
-          {
-            "team": "BOS",
-            "type": "cold",
-            "value": 0.879,
-            "severity": "negative"
-          }
-        ],
-        "injuries": [],
-        "splits": [],
-        "advanced": []
-      },
-      "goalie_matchup": {
-        "home": {
-          "name": "Jeremy Swayman",
-          "quality_score": 50.8,
-          "recent_save_pct": 0.879,
-          "recent_gaa": 3.18,
-          "recent_quality_starts": 4
-        },
-        "away": {
-          "name": "Thatcher Demko",
-          "quality_score": 47.9,
-          "recent_save_pct": 0.9,
-          "recent_gaa": 3.0,
-          "recent_quality_starts": 0
-        }
-      },
-      "team_splits": {
-        "home": {
-          "games": 10,
-          "wins": 5,
-          "losses": 5,
-          "ot_losses": 0,
-          "win_pct": 0.5,
-          "goals_for": 32,
-          "goals_against": 37,
-          "gf_pg": 3.2,
-          "ga_pg": 3.7,
-          "goal_diff": -0.5
-        },
-        "away": {
-          "games": 10,
-          "wins": 3,
-          "losses": 7,
-          "ot_losses": 0,
-          "win_pct": 0.3,
-          "goals_for": 27,
-          "goals_against": 42,
-          "gf_pg": 2.7,
-          "ga_pg": 4.2,
-          "goal_diff": -1.5
-        }
-      },
-      "injuries": {
-        "home": {
-          "impact_score": 0,
-          "key_injuries": [],
-          "total_injuries": 0,
-          "positions_affected": {},
-          "injury_details": []
-        },
-        "away": {
-          "impact_score": 0,
-          "key_injuries": [],
-          "total_injuries": 0,
-          "positions_affected": {},
-          "injury_details": []
-        }
-      },
-      "advanced_stats": {
-        "home": {
-          "xGF_per_60": 0.0,
-          "xGA_per_60": 0.0,
-          "xGF_pct": 84.20382165605096,
-          "corsi_pct": 50.0,
-          "fenwick_pct": 50.0,
-          "shooting_pct": 0.0,
-          "save_pct": 0.9,
-          "pdo": 100.0
-        },
-        "away": {
-          "xGF_per_60": 0.0,
-          "xGA_per_60": 0.0,
-          "xGF_pct": 92.22283507997794,
-          "corsi_pct": 50.0,
-          "fenwick_pct": 50.0,
-          "shooting_pct": 0.0,
-          "save_pct": 0.9,
-          "pdo": 100.0
-        }
-      }
+      "started": true
     }
   ],
   "recommendations": [],
