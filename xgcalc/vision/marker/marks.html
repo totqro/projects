@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shot Marker</title>
+<style>
+  :root {
+    --bg: #0f1419; --panel: #161c23; --line: #26303b; --text: #e6edf3; --muted: #8b98a5;
+    --accent: #4ea1ff; --tap: #f0a03c; --mark: #3fb950; --skip: #8b98a5; --warn: #f85149;
+    --us: #4ea1ff; --them: #e3b341;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 14px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+  header { display: flex; align-items: baseline; gap: 16px; padding: 12px 20px; border-bottom: 1px solid var(--line); }
+  header h1 { font-size: 16px; margin: 0; font-weight: 600; }
+  header .game { color: var(--muted); }
+  header .progress { margin-left: auto; font-variant-numeric: tabular-nums; }
+  header .saved { color: var(--muted); font-size: 12px; min-width: 110px; text-align: right; }
+  main { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 16px; padding: 16px 20px; }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+  .stage { min-width: 0; }
+  video { width: 100%; aspect-ratio: 16 / 9; background: #000; border-radius: 6px; display: block; }
+  .timeline { position: relative; height: 44px; margin-top: 10px; background: var(--panel);
+              border: 1px solid var(--line); border-radius: 6px; cursor: pointer; user-select: none; }
+  .tick { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--line); }
+  .tick span { position: absolute; bottom: 2px; left: 3px; font-size: 10px; color: var(--muted); }
+  .marker { position: absolute; top: 0; bottom: 0; width: 3px; margin-left: -1px; }
+  .marker.tap { background: var(--tap); }
+  .marker.mark { background: var(--mark); width: 4px; }
+  .marker.head { background: var(--text); width: 2px; }
+  .marker label { position: absolute; top: 2px; left: 6px; font-size: 11px; white-space: nowrap; }
+  .marker.tap label { color: var(--tap); }
+  .marker.mark label { color: var(--mark); }
+  .controls { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; align-items: center; }
+  button { background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 6px;
+           padding: 7px 12px; font: inherit; cursor: pointer; }
+  button:hover { border-color: var(--accent); }
+  button.primary { background: var(--mark); border-color: var(--mark); color: #04130a; font-weight: 600; }
+  button.ghost { color: var(--muted); }
+  kbd { font: 11px ui-monospace, Menlo, monospace; padding: 1px 5px; border: 1px solid var(--line);
+        border-radius: 4px; color: var(--muted); margin-left: 4px; }
+  .speed { margin-left: auto; color: var(--muted); font-variant-numeric: tabular-nums; }
+  aside { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 12px; }
+  .card h2 { font-size: 13px; margin: 0 0 8px; color: var(--muted); font-weight: 500; }
+  .shot-title { font-size: 18px; font-weight: 600; }
+  .team-us { color: var(--us); } .team-them { color: var(--them); }
+  .facts { display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; margin-top: 8px; color: var(--muted); }
+  .facts b { color: var(--text); font-weight: 500; }
+  .status { margin-top: 8px; font-weight: 600; }
+  .status.marked { color: var(--mark); } .status.not_visible { color: var(--skip); } .status.todo { color: var(--tap); }
+  svg.rink { width: 100%; height: auto; display: block; }
+  .list { max-height: 300px; overflow: auto; padding: 0; margin: 0; list-style: none; }
+  .list li { display: grid; grid-template-columns: 34px 1fr auto; gap: 8px; padding: 4px 6px; border-radius: 4px;
+             cursor: pointer; font-variant-numeric: tabular-nums; }
+  .list li:hover { background: #1d2530; }
+  .list li.cur { background: #1f2c3b; }
+  .list .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; margin-top: 6px; }
+  .help { color: var(--muted); font-size: 12px; line-height: 1.7; }
+  .err { color: var(--warn); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Shot Marker</h1>
+  <span class="game" id="game"></span>
+  <span class="progress" id="progress"></span>
+  <span class="saved" id="saved"></span>
+</header>
+<main>
+  <section class="stage">
+    <video id="v" preload="auto" muted playsinline></video>
+    <div class="timeline" id="tl"></div>
+    <div class="controls">
+      <button id="bPrev" class="ghost">Previous<kbd>P</kbd></button>
+      <button id="bPlay">Play / pause<kbd>Space</kbd></button>
+      <button id="bReplay" class="ghost">Replay<kbd>R</kbd></button>
+      <button id="bSlow" class="ghost">Slow-mo<kbd>S</kbd></button>
+      <button id="bMark" class="primary">Mark release<kbd>M</kbd></button>
+      <button id="bSkip" class="ghost">Can't see it<kbd>X</kbd></button>
+      <button id="bNext" class="ghost">Next<kbd>N</kbd></button>
+      <span class="speed" id="speed"></span>
+    </div>
+  </section>
+  <aside>
+    <div class="card">
+      <div class="shot-title" id="title"></div>
+      <div class="facts" id="facts"></div>
+      <div class="status" id="status"></div>
+    </div>
+    <div class="card">
+      <h2>Where you logged it</h2>
+      <svg class="rink" id="rink" viewBox="-102 -45 204 90"></svg>
+    </div>
+    <div class="card">
+      <h2>All shots</h2>
+      <ul class="list" id="list"></ul>
+    </div>
+    <div class="card help">
+      Find the moment the puck leaves the stick and press <b>M</b>. The orange line is
+      when you tapped it in the tracker; the release is usually a few seconds before.<br>
+      <kbd>←</kbd><kbd>→</kbd> one frame &nbsp; <kbd>Shift</kbd>+<kbd>←</kbd><kbd>→</kbd> one second<br>
+      <kbd>U</kbd> clear this shot's mark &nbsp; click the timeline to jump
+    </div>
+  </aside>
+</main>
+<script>
+const BEFORE = 20, AFTER = 10, FPS = 30;   // wide: tracker taps and the alignment are only good to several seconds
+const v = document.getElementById("v");
+let shots = [], marks = {}, cur = 0, slow = false, saveTimer = null;
+
+const $ = id => document.getElementById(id);
+const fmt = s => { s = Math.max(0, s); const m = Math.floor(s / 60); return `${m}:${(s - m * 60).toFixed(1).padStart(4, "0")}`; };
+const teamName = t => t === "us" ? "UofT" : "Lakehead";
+const win = s => [Math.max(0, s.video_s - BEFORE), s.video_s + AFTER];
+
+function backup() { try { localStorage.setItem("shot_marks_backup", JSON.stringify(marks)); } catch (e) {} }
+
+function save() {
+  backup();
+  $("saved").textContent = "saving…";
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(async () => {
+    try {
+      const r = await fetch("/marks", { method: "POST", headers: { "Content-Type": "application/json" },
+                                        body: JSON.stringify({ game: $("game").textContent, marks }) });
+      $("saved").textContent = r.ok ? "saved " + new Date().toLocaleTimeString() : "save failed";
+      $("saved").className = r.ok ? "saved" : "saved err";
+    } catch (e) { $("saved").textContent = "save failed: server down?"; $("saved").className = "saved err"; }
+  }, 150);
+}
+
+function drawRink() {
+  const s = shots[cur];
+  const net = (x) => `<rect x="${x - 1}" y="-3" width="2" height="6" fill="none" stroke="#c9d1d9" stroke-width="0.6"/>`;
+  const circ = (cx, cy, c) => `<circle cx="${cx}" cy="${cy}" r="15" fill="none" stroke="${c}" stroke-width="0.6"/>`;
+  let g = `<rect x="-100" y="-42.5" width="200" height="85" rx="28" fill="#f4f7fa" stroke="#9aa7b4" stroke-width="0.8"/>`;
+  g += `<line x1="0" y1="-42.5" x2="0" y2="42.5" stroke="#e5534b" stroke-width="1"/>`;
+  for (const x of [-25, 25]) g += `<line x1="${x}" y1="-42.5" x2="${x}" y2="42.5" stroke="#4ea1ff" stroke-width="1.2"/>`;
+  for (const x of [-89, 89]) g += `<line x1="${x}" y1="-40" x2="${x}" y2="40" stroke="#e5534b" stroke-width="0.5"/>` + net(x);
+  for (const [cx, cy] of [[-69, 22], [-69, -22], [69, 22], [69, -22]]) g += circ(cx, cy, "#e5534b");
+  g += circ(0, 0, "#4ea1ff");
+  const col = s.team === "us" ? "var(--us)" : "var(--them)";
+  g += `<circle cx="${s.x}" cy="${-s.y}" r="3.2" fill="${col}" stroke="#0f1419" stroke-width="0.8"/>`;
+  $("rink").innerHTML = g;
+}
+
+function drawTimeline() {
+  const s = shots[cur], [a, b] = win(s), tl = $("tl"), span = b - a;
+  const pct = t => `${((t - a) / span) * 100}%`;
+  let h = "";
+  for (let t = Math.ceil(a); t <= b; t++) {
+    const lab = (t - s.video_s) % 5 === 0 ? `<span>${t - Math.round(s.video_s) >= 0 ? "+" : ""}${Math.round(t - s.video_s)}s</span>` : "";
+    h += `<div class="tick" style="left:${pct(t)}">${lab}</div>`;
+  }
+  h += `<div class="marker tap" style="left:${pct(s.video_s)}"><label>your tap</label></div>`;
+  const m = marks[s.key];
+  if (m && m.status === "marked") h += `<div class="marker mark" style="left:${pct(m.release_s)}"><label>release</label></div>`;
+  h += `<div class="marker head" id="head" style="left:${pct(v.currentTime || a)}"></div>`;
+  tl.innerHTML = h;
+}
+
+function drawInfo() {
+  const s = shots[cur], m = marks[s.key];
+  const per = shots.filter(x => x.period === s.period);
+  $("title").innerHTML = `<span class="team-${s.team}">${teamName(s.team)}</span> ${s.result.toLowerCase()}`;
+  $("facts").innerHTML = `<span>Shot</span><b>${s.i + 1} of ${per.length}, period ${s.period}</b>
+    <span>Type</span><b>${s.type.toLowerCase()}${s.rush ? ", rush" : ""}</b>
+    <span>Your tap</span><b>${fmt(s.video_s)} of video</b>`;
+  const st = $("status");
+  if (!m) { st.textContent = "Not marked yet"; st.className = "status todo"; }
+  else if (m.status === "marked") {
+    const d = m.release_s - s.video_s;
+    st.textContent = `Release at ${fmt(m.release_s)} (${d >= 0 ? "+" : ""}${d.toFixed(1)} s from tap)`; st.className = "status marked";
+  } else { st.textContent = "Marked as not visible"; st.className = "status not_visible"; }
+  const done = Object.values(marks).length;
+  $("progress").textContent = `${done} of ${shots.length} done`;
+  $("list").innerHTML = shots.map((x, k) => {
+    const mm = marks[x.key];
+    const c = !mm ? "var(--tap)" : mm.status === "marked" ? "var(--mark)" : "var(--skip)";
+    return `<li data-k="${k}" class="${k === cur ? "cur" : ""}"><span>P${x.period}</span>
+      <span><span class="team-${x.team}">${teamName(x.team)}</span> ${x.result.toLowerCase()} · ${fmt(x.video_s)}</span>
+      <span class="dot" style="background:${c}"></span></li>`;
+  }).join("");
+  const li = $("list").querySelector("li.cur"); if (li) li.scrollIntoView({ block: "nearest" });
+}
+
+function load(k) {
+  cur = (k + shots.length) % shots.length;
+  const s = shots[cur], src = `/video/${s.period}`;
+  const start = () => { v.currentTime = win(s)[0]; v.playbackRate = slow ? 0.25 : 1; v.play().catch(() => {}); };
+  if (v.dataset.src !== src) { v.dataset.src = src; v.src = src; v.addEventListener("loadedmetadata", start, { once: true }); }
+  else start();
+  drawRink(); drawInfo(); drawTimeline();
+}
+
+function nextOpen() {
+  for (let d = 1; d <= shots.length; d++) { const k = (cur + d) % shots.length; if (!marks[shots[k].key]) return load(k); }
+  load(cur + 1);
+}
+
+function mark(status) {
+  const s = shots[cur];
+  marks[s.key] = { status, period: s.period, index: s.i, team: s.team, result: s.result,
+                   tracker_video_s: s.video_s, release_s: status === "marked" ? +v.currentTime.toFixed(3) : null,
+                   at: new Date().toISOString() };
+  v.pause(); save(); drawInfo(); drawTimeline();
+  setTimeout(nextOpen, status === "marked" ? 350 : 0);
+}
+
+function step(sec) { v.pause(); const [a, b] = win(shots[cur]); v.currentTime = Math.min(b, Math.max(a, v.currentTime + sec)); }
+
+v.addEventListener("timeupdate", () => {
+  const s = shots[cur]; if (!s) return;
+  const [a, b] = win(s);
+  if (v.currentTime > b) { v.currentTime = a; }
+  const h = $("head"); if (h) h.style.left = `${((v.currentTime - a) / (b - a)) * 100}%`;
+  $("speed").textContent = `${fmt(v.currentTime)} · ${slow ? "¼ speed" : "full speed"}`;
+});
+$("tl").addEventListener("click", e => {
+  const r = e.currentTarget.getBoundingClientRect(), [a, b] = win(shots[cur]);
+  v.currentTime = a + (b - a) * (e.clientX - r.left) / r.width;
+});
+$("list").addEventListener("click", e => { const li = e.target.closest("li"); if (li) load(+li.dataset.k); });
+$("bPlay").onclick = () => v.paused ? v.play() : v.pause();
+$("bReplay").onclick = () => { v.currentTime = win(shots[cur])[0]; v.play(); };
+$("bSlow").onclick = () => { slow = !slow; v.playbackRate = slow ? 0.25 : 1; };
+$("bMark").onclick = () => mark("marked");
+$("bSkip").onclick = () => mark("not_visible");
+$("bNext").onclick = () => load(cur + 1);
+$("bPrev").onclick = () => load(cur - 1);
+document.addEventListener("keydown", e => {
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  const k = e.key.toLowerCase();
+  if (k === " ") { e.preventDefault(); $("bPlay").onclick(); }
+  else if (e.key === "ArrowLeft") { e.preventDefault(); step(e.shiftKey ? -1 : -1 / FPS); }
+  else if (e.key === "ArrowRight") { e.preventDefault(); step(e.shiftKey ? 1 : 1 / FPS); }
+  else if (k === "m" || e.key === "Enter") { e.preventDefault(); mark("marked"); }
+  else if (k === "x") mark("not_visible");
+  else if (k === "n") load(cur + 1);
+  else if (k === "p") load(cur - 1);
+  else if (k === "r") $("bReplay").onclick();
+  else if (k === "s") $("bSlow").onclick();
+  else if (k === "u") { delete marks[shots[cur].key]; save(); drawInfo(); drawTimeline(); }
+});
+
+(async () => {
+  try {
+    const [sj, mj] = await Promise.all([fetch("/shots").then(r => r.json()), fetch("/marks").then(r => r.json())]);
+    shots = sj.shots; $("game").textContent = sj.game; marks = mj.marks || {};
+    if (!Object.keys(marks).length) { try { const b = JSON.parse(localStorage.getItem("shot_marks_backup") || "{}"); if (Object.keys(b).length) marks = b; } catch (e) {} }
+    const first = shots.findIndex(s => !marks[s.key]);
+    load(first < 0 ? 0 : first);
+    $("saved").textContent = Object.keys(marks).length ? "loaded saved marks" : "";
+  } catch (e) { document.body.insertAdjacentHTML("afterbegin", `<p class="err" style="padding:20px">Can't reach the marker server. Start it with: .venv/bin/python marker/serve_marks.py</p>`); }
+})();
+</script>
+</body>
+</html>
