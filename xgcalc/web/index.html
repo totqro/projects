@@ -616,9 +616,11 @@ function toggleOppEN(sec){
 }
 function toggleClock(){ if(G.over) return; G.clock.push({w:Date.now(), k: now().run ? "pause" : "run"}); saveGame(); render(); }
 function syncClock(sec){ const c = now(); G.clock.push({w:Date.now(), k:"set", p:c.p, s:sec, sync:true}); saveGame(); render(); }
-/* Ending a period downloads its shots; ending the game adds the full game.
-   Spaced out so the browser takes each as its own download. */
-function autoExport(scopes){ scopes.forEach((sc, i) => setTimeout(() => exportShots(sc), 400 * i)); }
+/* Ending a period opens the print dialog on that period's report PDF; ending
+   the game follows it with the full game's. A page can't save a PDF by itself,
+   so each one is a Save as PDF. print() blocks, so the dialogs come one after
+   another, each report built once the clock has moved (it reads "After P1"). */
+function autoExport(scopes){ setTimeout(() => scopes.forEach(sc => printReport(sc)), 60); }
 function nextPeriod(){
   const c = now(), w = Date.now();
   autoExport([c.p]);
@@ -2071,12 +2073,13 @@ function fitReport(out){
   for(const [page, h, k] of fits)
     if(k < 1){ page.style.transform = `scale(${k.toFixed(4)})`; page.parentNode.style.height = (h * k + REPORT_SLACK).toFixed(1) + "px"; }
 }
+function printReport(scope){
+  $("reportOut").innerHTML = buildReport(scope);
+  fitReport($("reportOut"));
+  window.print();
+}
 function exportReport(){
-  const v = $("rScope").value, go = () => {
-    $("reportOut").innerHTML = buildReport(v ? +v : null);
-    fitReport($("reportOut"));
-    window.print();
-  };
+  const v = $("rScope").value, go = () => printReport(v ? +v : null);
   if(LOGO.complete) go(); else LOGO.onload = LOGO.onerror = go;
 }
 
