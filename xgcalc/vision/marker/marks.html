@@ -117,7 +117,8 @@ let OPP = "them";
 const teamName = t => t === "us" ? "UofT" : OPP;
 const win = s => [Math.max(0, s.video_s - BEFORE), s.video_s + AFTER];
 
-function backup() { try { localStorage.setItem("shot_marks_backup", JSON.stringify(marks)); } catch (e) {} }
+let GAMEKEY = "";      // the browser backup is per game, so one game's marks never fill in another's
+function backup() { try { localStorage.setItem("shot_marks_backup:" + GAMEKEY, JSON.stringify(marks)); } catch (e) {} }
 
 function save() {
   backup();
@@ -251,7 +252,8 @@ document.addEventListener("keydown", e => {
   try {
     const [sj, mj] = await Promise.all([fetch("/shots").then(r => r.json()), fetch("/marks").then(r => r.json())]);
     shots = sj.shots; $("game").textContent = sj.game; OPP = sj.opp || OPP; marks = mj.marks || {};
-    if (!Object.keys(marks).length) { try { const b = JSON.parse(localStorage.getItem("shot_marks_backup") || "{}"); if (Object.keys(b).length) marks = b; } catch (e) {} }
+    GAMEKEY = sj.game;
+    if (!Object.keys(marks).length) { try { const b = JSON.parse(localStorage.getItem("shot_marks_backup:" + GAMEKEY) || "{}"); if (Object.keys(b).length) marks = b; } catch (e) {} }
     const first = shots.findIndex(s => !marks[s.key]);
     load(first < 0 ? 0 : first);
     $("saved").textContent = Object.keys(marks).length ? "loaded saved marks" : "";
