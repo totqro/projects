@@ -36,6 +36,12 @@ POSFEAT = ["cam_x", "cam_y", "cam_net_dist", "cam_speed", "zoom", "n_us", "n_the
            "cam_speed_max1s", "zoom_d1s", "cam_net_dist_min3s", "cam_speed_mean3s", "near_L_min1s", "near_R_min1s"]
 
 
+ATTFEAT = ["cam_absx", "cam_y", "cam_net_dist", "cam_speed", "zoom", "att_n", "def_n", "near", "n_us", "n_them",
+           "ice", "mapped", "cam_speed_max1s", "zoom_d1s", "cam_net_dist_min3s", "cam_speed_mean3s", "near_min1s",
+           "att_n_max1s", "def_n_max1s", "att_n_mean3s", "near_min3s", "att_n_d1s", "zoom_max1s"]
+FEATS = "feats"     # --att: end-neutral attacker / defender features (attack_feats.py)
+
+
 def releases(p):
     if LABELS == "tracker":
         return np.sort(pd.read_csv(f"{DIR}/p{p}_shots.csv").video_s.dropna().values)
@@ -57,11 +63,12 @@ def load(p, views=("clips",)):
         assert np.allclose(z["sec"], sec), "pose grid differs from clip grid"
         emb = (emb, z["feat"])
     try:          # rink positions exist only for a game with a calibrated arena
-        f = pd.read_csv(f"{DIR}/period{p}_feats.csv")
-        pos = pd.merge_asof(pd.DataFrame({"sec": sec}), f[["sec"] + POSFEAT].sort_values("sec"),
-                            on="sec", direction="nearest", tolerance=0.3)[POSFEAT].values
+        cols = ATTFEAT if FEATS == "feats_att" else POSFEAT
+        f = pd.read_csv(f"{DIR}/period{p}_{FEATS}.csv")
+        pos = pd.merge_asof(pd.DataFrame({"sec": sec}), f[["sec"] + cols].sort_values("sec"),
+                            on="sec", direction="nearest", tolerance=0.3)[cols].values
     except FileNotFoundError:
-        pos = np.full((len(sec), len(POSFEAT)), np.nan)
+        pos = np.full((len(sec), len(ATTFEAT if FEATS == "feats_att" else POSFEAT)), np.nan)
     rel = releases(p)
     ps = TRACKER_POS_S if LABELS == "tracker" else POS_S
     y = (np.abs(sec[:, None] - rel[None, :]).min(axis=1) <= ps).astype(int) if len(rel) else np.zeros(len(sec), int)
@@ -134,17 +141,21 @@ NAMES = {("clips",): "whole frame", ("clipsF",): "follow crop", ("clips", "clips
 
 def main():
     import sys
-    global DIR, MARKS, LABELS
+    global DIR, MARKS, LABELS, FEATS
     a = sys.argv
     if "--game" in a:
         DIR = f"out/{a[a.index('--game') + 1]}"
         MARKS = f"{DIR}/shot_marks.json"
+    if "--att" in a:
+        FEATS = "feats_att"
     if "--labels" in a:
         LABELS = a[a.index("--labels") + 1]
     if LABELS == "tracker":
         print(f"(labels: tracker shot times, positives within {TRACKER_POS_S}s, hits within {TRACKER_MATCH}s)")
     if "--pose" in a:
         views_list, pos_opts, kinds = [("clipsF",), ("clipsF", "pose"), ("pose",)], (False,), ("boosted",)
+    elif "--follow" in a:
+        views_list, pos_opts, kinds = [("clipsF",)], (False, True), ("logistic", "boosted")
     elif "--crop" in a:
         views_list, pos_opts, kinds = [("clips",), ("clipsF",), ("clips", "clipsF")], (False, True), ("logistic", "boosted")
     else:

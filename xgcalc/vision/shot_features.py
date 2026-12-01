@@ -32,12 +32,14 @@ def main(players, cam, scenes, out):
     z = np.load(cam)
     frames, H, ok, P = z["frames"], z["H"], z["ok"], z["params"]
     pl = pd.read_csv(players)
+    # seconds from the players file's own clock (a 29.97 fps video drifts 2 s a period at f / 30)
+    fps = float(np.median(pl.frame[pl.sec > 0] / pl.sec[pl.sec > 0])) if (pl.sec > 0).any() else 30.0
     pl = pl[pl.frame.isin(set(frames[ok]))]
     byf = {f: g for f, g in pl.groupby("frame")}
     ice = pd.read_csv(scenes).set_index("second").ice
     rows = []
     for f, h, good, p in zip(frames, H, ok, P):
-        r = {"frame": f, "sec": f / 30.0, "mapped": int(good)}
+        r = {"frame": f, "sec": f / fps, "mapped": int(good)}
         if good:
             c = to_rink(h, CENTRE[None, :2])[0]
             r.update(cam_x=c[0], cam_y=c[1], zoom=p[3])
