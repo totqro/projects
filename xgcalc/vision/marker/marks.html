@@ -113,7 +113,8 @@ let shots = [], marks = {}, cur = 0, slow = false, saveTimer = null;
 
 const $ = id => document.getElementById(id);
 const fmt = s => { s = Math.max(0, s); const m = Math.floor(s / 60); return `${m}:${(s - m * 60).toFixed(1).padStart(4, "0")}`; };
-const teamName = t => t === "us" ? "UofT" : "Lakehead";
+let OPP = "them";
+const teamName = t => t === "us" ? "UofT" : OPP;
 const win = s => [Math.max(0, s.video_s - BEFORE), s.video_s + AFTER];
 
 function backup() { try { localStorage.setItem("shot_marks_backup", JSON.stringify(marks)); } catch (e) {} }
@@ -249,7 +250,7 @@ document.addEventListener("keydown", e => {
 (async () => {
   try {
     const [sj, mj] = await Promise.all([fetch("/shots").then(r => r.json()), fetch("/marks").then(r => r.json())]);
-    shots = sj.shots; $("game").textContent = sj.game; marks = mj.marks || {};
+    shots = sj.shots; $("game").textContent = sj.game; OPP = sj.opp || OPP; marks = mj.marks || {};
     if (!Object.keys(marks).length) { try { const b = JSON.parse(localStorage.getItem("shot_marks_backup") || "{}"); if (Object.keys(b).length) marks = b; } catch (e) {} }
     const first = shots.findIndex(s => !marks[s.key]);
     load(first < 0 ? 0 : first);

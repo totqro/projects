@@ -30,6 +30,7 @@ VIDEOS = {
     "3": Path.home() / "Desktop/toronto_varsity_blues_4_5_lakehead_thunderwolves_-_11.13_-_3rd_period_0_0_-_0_0.mp4",
 }
 GAME = "2026-11-13 UofT at Lakehead"
+OPP = "Lakehead"
 
 
 SHOTS_DIR = ROOT / "out"
@@ -61,7 +62,7 @@ class H(BaseHTTPRequestHandler):
         if self.path in ("/", "/index.html"):
             return self._send(200, (HERE / "marks.html").read_bytes(), "text/html; charset=utf-8")
         if self.path == "/shots":
-            return self._send(200, json.dumps({"game": GAME, "shots": shots()}).encode(), "application/json")
+            return self._send(200, json.dumps({"game": GAME, "opp": OPP, "shots": shots()}).encode(), "application/json")
         if self.path == "/marks":
             body = MARKS.read_bytes() if MARKS.exists() else b"{}"
             return self._send(200, body, "application/json")
@@ -125,5 +126,7 @@ if __name__ == "__main__":
         SHOTS_DIR = ROOT / "out" / cfg["id"]
         MARKS = SHOTS_DIR / "shot_marks.json"
         GAME = cfg["id"].replace("_", " ")
+        words = cfg["id"].split("_")       # e.g. 2026-10-23_vs_TMU_hd -> TMU
+        OPP = cfg.get("opp") or next((words[i + 1] for i, w in enumerate(words[:-1]) if w in ("vs", "at")), "them")
     print("shot marker on http://localhost:8765  (marks -> %s)" % MARKS, flush=True)
     ThreadingHTTPServer(("127.0.0.1", 8765), H).serve_forever()
