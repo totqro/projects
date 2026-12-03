@@ -29,7 +29,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 CACHE = ROOT / "cache" / "nhl"
 
-GAMES = "https://api.nhle.com/stats/rest/en/game?cayenneExp=season={}"
+# A week of games from a date. The stats API's game list did this in one call
+# until Dec 2 2026, when it began answering 400 "Invalid filter" to anything
+# but a single game id.
+SCHEDULE = "https://api-web.nhle.com/v1/schedule/{}"
 PBP = "https://api-web.nhle.com/v1/gamecenter/{}/play-by-play"
 SHIFTS = "https://api.nhle.com/stats/rest/en/shiftcharts?cayenneExp=gameId={}"
 # Paged, sorted by playerId. Since about Nov 2026 the stats API ignores
@@ -46,8 +49,8 @@ BIOS_PAGE = 100
 TOI_HTML = "https://www.nhl.com/scores/htmlreports/{}/{}{}.HTM"
 
 GAME_TYPES = {2: "regular", 3: "playoff"}
-FINAL = 7  # gameStateId once a game is official
-OVER = 6   # gameStateId once it's over, before it's official
+OFFICIAL = "OFF"  # gameState once a game is official
+OVER = "FINAL"    # gameState once it's over, before it's official
 
 
 def get_text(url, tries=3):
@@ -132,17 +135,37 @@ def season_id(year):
     return f"{year}{year + 1}"
 
 
+def season_games(year):
+    """The season's regular-season and playoff games up to today, read from
+    the schedule a week at a time. Mid-September to the end of the next
+    September covers every season, 2019-20's late playoffs included."""
+    season, games = int(season_id(year)), {}
+    day = f"{year}-09-15"
+    last = min(f"{year + 1}-09-30", time.strftime("%Y-%m-%d", time.gmtime()))
+    while day and day <= last:
+        page = get(SCHEDULE.format(day))
+        for d in page["gameWeek"]:
+            for g in d["games"]:
+                if g["season"] == season and g["gameType"] in GAME_TYPES:
+                    games[g["id"]] = g
+        following = page.get("nextStartDate")
+        if following and following <= day:
+            raise RuntimeError(f"schedule went from {day} to {following}")
+        day = following
+    return list(games.values())
+
+
 def final_games(year):
-    """Official games. The stats API can leave a game at OVER for hours after
-    the play-by-play calls it official (OFF), so a game it has at OVER counts
+    """Official games. The schedule can leave a game at OVER after the
+    play-by-play calls it official (OFF), so a game it has at OVER counts
     once its play-by-play says OFF; that play-by-play is cached on the way,
     and one that isn't OFF yet is never cached (a cached file is never
     fetched again)."""
-    games = [g for g in get(GAMES.format(season_id(year)))["data"] if g["gameType"] in GAME_TYPES]
-    ids = {g["id"] for g in games if g["gameStateId"] == FINAL}
+    games = season_games(year)
+    ids = {g["id"] for g in games if g["gameState"] == OFFICIAL}
     d = CACHE / str(year)
     for g in games:
-        if g["gameStateId"] != OVER:
+        if g["gameState"] != OVER:
             continue
         p = d / f"{g['id']}.pbp.json.gz"
         if p.exists():
@@ -152,7 +175,7 @@ def final_games(year):
             pbp = get(PBP.format(g["id"]))
         except Exception:
             continue   # the next run asks again
-        if pbp.get("gameState") == "OFF":
+        if pbp.get("gameState") == OFFICIAL:
             save(p, pbp)
             ids.add(g["id"])
     return sorted(ids)
