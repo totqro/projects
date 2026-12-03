@@ -37,6 +37,9 @@ export default function Privacy() {
 
           <H2>Changes</H2>
           <P>If any of this changes, this page will say so first. Last updated November 16, 2026.</P>
+
+          {/* TikTok developer site check; the file it fetches is in public/privacy/. */}
+          <p className="mt-6 break-all text-[8px] leading-tight text-muted-foreground">tiktok-developers-site-verification=Z6TzahZ6IL0h6e9Gi1bLofor1dqqxent</p>
         </CardContent>
       </Card>
     </>
