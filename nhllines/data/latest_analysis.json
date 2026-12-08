@@ -1,10 +1,181 @@
 {
-  "timestamp": "2026-12-07T18:43:59.118055-04:00",
+  "timestamp": "2026-12-07T20:02:15.496974-04:00",
   "stake": 0.5,
   "days_back": 90,
   "min_edge": 0.04,
   "n_historical_games": 547,
   "games_analyzed": [
+    {
+      "game": "WSH @ VAN",
+      "home": "VAN",
+      "away": "WSH",
+      "start_time": "2026-12-08T02:00:00Z",
+      "model_probs": {
+        "home_win_prob": 0.3535530540053645,
+        "away_win_prob": 0.6464469459946355,
+        "expected_total": 6.535015237248599,
+        "over_prob": 0.4908061370937722,
+        "under_prob": 0.5091938629062278,
+        "home_cover_prob": 0.48844927133953003,
+        "away_cover_prob": 0.5115507286604699,
+        "total_line": 6.5,
+        "spread_line": 1.5,
+        "n_games": 50,
+        "avg_similarity": 0.6979262006116944,
+        "confidence": 0.3,
+        "raw_confidence": 0.21314723622352327,
+        "raw_home_win_prob": 0.4818172893592401,
+        "raw_over_prob": 0.4855273763406061,
+        "goal_distribution": {
+          "1": 0.02,
+          "3": 0.04,
+          "4": 0.08,
+          "5": 0.3,
+          "6": 0.06,
+          "7": 0.22,
+          "8": 0.06,
+          "9": 0.12,
+          "10": 0.04,
+          "11": 0.04,
+          "13": 0.02
+        },
+        "ml_data_weight": 0.95
+      },
+      "market_probs": {
+        "home_win_prob": 0.2820294784580499,
+        "away_win_prob": 0.7179705215419501,
+        "over_prob": 0.5260865852617197,
+        "under_prob": 0.4739134147382803,
+        "spread_home_cover_prob": 0.4826358742837298,
+        "total_line": 6.5,
+        "spread_line": 1.5,
+        "n_books_ml": 1,
+        "n_books_total": 1,
+        "n_books_spread": 1
+      },
+      "blended_probs": {
+        "home_win_prob": 0.2873448870581638,
+        "away_win_prob": 0.7126551129418361,
+        "over_prob": 0.5069996104659674,
+        "under_prob": 0.4930003895340326,
+        "home_cover_prob": 0.2873448870581638,
+        "away_cover_prob": 0.7126551129418361,
+        "expected_total": 6.535015237248599,
+        "model_confidence": 0.3,
+        "ml_data_weight": 0.95,
+        "effective_model_weight": 0.2711226659650572,
+        "ml_model_weight": 0.4824663200680437
+      },
+      "n_similar": 50,
+      "n_bets": 0,
+      "context_indicators": {
+        "fatigue": [],
+        "goalie": [
+          {
+            "team": "VAN",
+            "type": "cold",
+            "value": 0.869,
+            "severity": "negative"
+          },
+          {
+            "team": "WSH",
+            "type": "cold",
+            "value": 0.884,
+            "severity": "negative"
+          }
+        ],
+        "injuries": [],
+        "splits": [
+          {
+            "team": "VAN",
+            "type": "weak_home",
+            "value": 0.1,
+            "severity": "negative"
+          }
+        ],
+        "advanced": []
+      },
+      "goalie_matchup": {
+        "home": {
+          "name": "Leevi Meril\u00e4inen",
+          "quality_score": 33.0,
+          "recent_save_pct": 0.869,
+          "recent_gaa": 3.81,
+          "recent_quality_starts": 2
+        },
+        "away": {
+          "name": "Logan Thompson",
+          "quality_score": 40.5,
+          "recent_save_pct": 0.884,
+          "recent_gaa": 3.08,
+          "recent_quality_starts": 3
+        }
+      },
+      "team_splits": {
+        "home": {
+          "games": 10,
+          "wins": 1,
+          "losses": 8,
+          "ot_losses": 1,
+          "win_pct": 0.1,
+          "goals_for": 25,
+          "goals_against": 46,
+          "gf_pg": 2.5,
+          "ga_pg": 4.6,
+          "goal_diff": -2.1
+        },
+        "away": {
+          "games": 10,
+          "wins": 4,
+          "losses": 6,
+          "ot_losses": 0,
+          "win_pct": 0.4,
+          "goals_for": 35,
+          "goals_against": 37,
+          "gf_pg": 3.5,
+          "ga_pg": 3.7,
+          "goal_diff": -0.2
+        }
+      },
+      "injuries": {
+        "home": {
+          "impact_score": 0,
+          "key_injuries": [],
+          "total_injuries": 0,
+          "positions_affected": {},
+          "injury_details": []
+        },
+        "away": {
+          "impact_score": 0,
+          "key_injuries": [],
+          "total_injuries": 0,
+          "positions_affected": {},
+          "injury_details": []
+        }
+      },
+      "advanced_stats": {
+        "home": {
+          "xGF_per_60": 0.0,
+          "xGA_per_60": 0.0,
+          "xGF_pct": 91.07824427480917,
+          "corsi_pct": 50.0,
+          "fenwick_pct": 50.0,
+          "shooting_pct": 0.0,
+          "save_pct": 0.9,
+          "pdo": 100.0
+        },
+        "away": {
+          "xGF_per_60": 0.0,
+          "xGA_per_60": 0.0,
+          "xGF_pct": 90.45539613225202,
+          "corsi_pct": 50.0,
+          "fenwick_pct": 50.0,
+          "shooting_pct": 0.0,
+          "save_pct": 0.9,
+          "pdo": 100.0
+        }
+      }
+    },
     {
       "game": "CBJ @ TBL",
       "home": "TBL",
@@ -154,7 +325,8 @@
           "save_pct": 0.9,
           "pdo": 100.0
         }
-      }
+      },
+      "started": true
     },
     {
       "game": "NJD @ NYR",
@@ -303,178 +475,8 @@
           "save_pct": 0.9,
           "pdo": 100.0
         }
-      }
-    },
-    {
-      "game": "WSH @ VAN",
-      "home": "VAN",
-      "away": "WSH",
-      "start_time": "2026-12-08T02:10:00Z",
-      "model_probs": {
-        "home_win_prob": 0.3535530540053645,
-        "away_win_prob": 0.6464469459946355,
-        "expected_total": 6.535240703784379,
-        "over_prob": 0.49082375165183767,
-        "under_prob": 0.5091762483481623,
-        "home_cover_prob": 0.48846634107597503,
-        "away_cover_prob": 0.5115336589240249,
-        "total_line": 6.5,
-        "spread_line": 1.5,
-        "n_games": 50,
-        "avg_similarity": 0.6996344994565888,
-        "confidence": 0.3,
-        "raw_confidence": 0.21300840852516256,
-        "raw_home_win_prob": 0.48184257264932134,
-        "raw_over_prob": 0.48555384168795956,
-        "goal_distribution": {
-          "1": 0.02,
-          "3": 0.04,
-          "4": 0.08,
-          "5": 0.3,
-          "6": 0.06,
-          "7": 0.22,
-          "8": 0.06,
-          "9": 0.12,
-          "10": 0.04,
-          "11": 0.04,
-          "13": 0.02
-        },
-        "ml_data_weight": 0.95
       },
-      "market_probs": {
-        "home_win_prob": 0.28398430095640304,
-        "away_win_prob": 0.716015699043597,
-        "over_prob": 0.5282779923614479,
-        "under_prob": 0.4717220076385521,
-        "spread_home_cover_prob": 0.479817178528405,
-        "total_line": 6.5,
-        "spread_line": 1.5,
-        "n_books_ml": 16,
-        "n_books_total": 15,
-        "n_books_spread": 15
-      },
-      "blended_probs": {
-        "home_win_prob": 0.2883565735393503,
-        "away_win_prob": 0.7116434264606497,
-        "over_prob": 0.5083739538309334,
-        "under_prob": 0.4916260461690666,
-        "home_cover_prob": 0.2883565735393503,
-        "away_cover_prob": 0.7116434264606497,
-        "expected_total": 6.535240703784379,
-        "model_confidence": 0.3,
-        "ml_data_weight": 0.95,
-        "effective_model_weight": 0.2711226659650572,
-        "ml_model_weight": 0.4824663200680437
-      },
-      "n_similar": 50,
-      "n_bets": 0,
-      "context_indicators": {
-        "fatigue": [],
-        "goalie": [
-          {
-            "team": "VAN",
-            "type": "cold",
-            "value": 0.869,
-            "severity": "negative"
-          },
-          {
-            "team": "WSH",
-            "type": "cold",
-            "value": 0.884,
-            "severity": "negative"
-          }
-        ],
-        "injuries": [],
-        "splits": [
-          {
-            "team": "VAN",
-            "type": "weak_home",
-            "value": 0.1,
-            "severity": "negative"
-          }
-        ],
-        "advanced": []
-      },
-      "goalie_matchup": {
-        "home": {
-          "name": "Leevi Meril\u00e4inen",
-          "quality_score": 33.0,
-          "recent_save_pct": 0.869,
-          "recent_gaa": 3.81,
-          "recent_quality_starts": 2
-        },
-        "away": {
-          "name": "Logan Thompson",
-          "quality_score": 40.5,
-          "recent_save_pct": 0.884,
-          "recent_gaa": 3.08,
-          "recent_quality_starts": 3
-        }
-      },
-      "team_splits": {
-        "home": {
-          "games": 10,
-          "wins": 1,
-          "losses": 8,
-          "ot_losses": 1,
-          "win_pct": 0.1,
-          "goals_for": 25,
-          "goals_against": 46,
-          "gf_pg": 2.5,
-          "ga_pg": 4.6,
-          "goal_diff": -2.1
-        },
-        "away": {
-          "games": 10,
-          "wins": 4,
-          "losses": 6,
-          "ot_losses": 0,
-          "win_pct": 0.4,
-          "goals_for": 35,
-          "goals_against": 37,
-          "gf_pg": 3.5,
-          "ga_pg": 3.7,
-          "goal_diff": -0.2
-        }
-      },
-      "injuries": {
-        "home": {
-          "impact_score": 0,
-          "key_injuries": [],
-          "total_injuries": 0,
-          "positions_affected": {},
-          "injury_details": []
-        },
-        "away": {
-          "impact_score": 0,
-          "key_injuries": [],
-          "total_injuries": 0,
-          "positions_affected": {},
-          "injury_details": []
-        }
-      },
-      "advanced_stats": {
-        "home": {
-          "xGF_per_60": 0.0,
-          "xGA_per_60": 0.0,
-          "xGF_pct": 91.07824427480917,
-          "corsi_pct": 50.0,
-          "fenwick_pct": 50.0,
-          "shooting_pct": 0.0,
-          "save_pct": 0.9,
-          "pdo": 100.0
-        },
-        "away": {
-          "xGF_per_60": 0.0,
-          "xGA_per_60": 0.0,
-          "xGF_pct": 90.45539613225202,
-          "corsi_pct": 50.0,
-          "fenwick_pct": 50.0,
-          "shooting_pct": 0.0,
-          "save_pct": 0.9,
-          "pdo": 100.0
-        }
-      }
+      "started": true
     },
     {
       "game": "COL @ NYI",
@@ -636,30 +638,6 @@
   ],
   "recommendations": [],
   "parlays": [],
-  "quota_info": {
-    "total_keys": 3,
-    "total_remaining": 1416,
-    "total_used": 84,
-    "keys": [
-      {
-        "index": 0,
-        "used": 84,
-        "remaining": 416,
-        "last_updated": "2026-12-07T22:43:57.157536"
-      },
-      {
-        "index": 1,
-        "used": 0,
-        "remaining": 500,
-        "last_updated": "Never"
-      },
-      {
-        "index": 2,
-        "used": 0,
-        "remaining": 500,
-        "last_updated": "Never"
-      }
-    ]
-  },
+  "quota_info": null,
   "slate_date": "2026-12-07"
 }
