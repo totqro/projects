@@ -1,6 +1,527 @@
 {
   "analyses": [
     {
+      "timestamp": "2026-12-09T07:39:46.741931-04:00",
+      "stake": 0.5,
+      "days_back": 90,
+      "min_edge": 0.04,
+      "n_historical_games": 560,
+      "games_analyzed": [
+        {
+          "game": "DET @ NJD",
+          "home": "NJD",
+          "away": "DET",
+          "start_time": "2026-12-10T00:00:00Z",
+          "model_probs": {
+            "home_win_prob": 0.6474996080879408,
+            "away_win_prob": 0.3525003919120592,
+            "expected_total": 6.17779023064684,
+            "over_prob": 0.5558416697734945,
+            "under_prob": 0.4441583302265055,
+            "home_cover_prob": 0.548171453349598,
+            "away_cover_prob": 0.45182854665040195,
+            "total_line": 5.5,
+            "spread_line": -1.5,
+            "n_games": 50,
+            "avg_similarity": 0.6981544664148067,
+            "confidence": 0.3,
+            "raw_confidence": 0.21533436057215244,
+            "raw_home_win_prob": 0.5757253545918914,
+            "raw_over_prob": 0.5877829077298632,
+            "goal_distribution": {
+              "1": 0.02,
+              "2": 0.02,
+              "3": 0.12,
+              "4": 0.04,
+              "5": 0.2,
+              "6": 0.16,
+              "7": 0.18,
+              "8": 0.1,
+              "9": 0.08,
+              "10": 0.02,
+              "11": 0.06
+            },
+            "ml_data_weight": 0.95
+          },
+          "market_probs": {
+            "home_win_prob": 0.6574752261956054,
+            "away_win_prob": 0.34252477380439467,
+            "over_prob": 0.551441114716549,
+            "under_prob": 0.448558885283451,
+            "spread_home_cover_prob": 0.43650793650793646,
+            "total_line": 5.5,
+            "spread_line": -1.5,
+            "n_books_ml": 1,
+            "n_books_total": 1,
+            "n_books_spread": 1
+          },
+          "blended_probs": {
+            "home_win_prob": 0.6105570632789016,
+            "away_win_prob": 0.3894429367210984,
+            "over_prob": 0.5315020577843758,
+            "under_prob": 0.46849794221562424,
+            "home_cover_prob": 0.4426526999172345,
+            "away_cover_prob": 0.3894429367210984,
+            "expected_total": 6.17779023064684,
+            "model_confidence": 0.3,
+            "ml_data_weight": 0.95,
+            "effective_model_weight": 0.2711226659650572,
+            "ml_model_weight": 0.4824663200680437
+          },
+          "n_similar": 50,
+          "n_bets": 0,
+          "context_indicators": {
+            "fatigue": [],
+            "goalie": [
+              {
+                "team": "NJD",
+                "type": "advantage",
+                "value": 30.499999999999996,
+                "severity": "positive"
+              }
+            ],
+            "injuries": [],
+            "splits": [
+              {
+                "team": "NJD",
+                "type": "strong_home",
+                "value": 0.9,
+                "severity": "positive"
+              }
+            ],
+            "advanced": []
+          },
+          "goalie_matchup": {
+            "home": {
+              "name": "Connor Hellebuyck",
+              "quality_score": 61.3,
+              "recent_save_pct": 0.911,
+              "recent_gaa": 2.5,
+              "recent_quality_starts": 8
+            },
+            "away": {
+              "name": "Samuel Montembeault",
+              "quality_score": 30.8,
+              "recent_save_pct": 0.9,
+              "recent_gaa": 3.0,
+              "recent_quality_starts": 0
+            }
+          },
+          "team_splits": {
+            "home": {
+              "games": 10,
+              "wins": 9,
+              "losses": 1,
+              "ot_losses": 0,
+              "win_pct": 0.9,
+              "goals_for": 38,
+              "goals_against": 22,
+              "gf_pg": 3.8,
+              "ga_pg": 2.2,
+              "goal_diff": 1.6
+            },
+            "away": {
+              "games": 10,
+              "wins": 4,
+              "losses": 5,
+              "ot_losses": 1,
+              "win_pct": 0.4,
+              "goals_for": 25,
+              "goals_against": 32,
+              "gf_pg": 2.5,
+              "ga_pg": 3.2,
+              "goal_diff": -0.7
+            }
+          },
+          "injuries": {
+            "home": {
+              "impact_score": 0,
+              "key_injuries": [],
+              "total_injuries": 0,
+              "positions_affected": {},
+              "injury_details": []
+            },
+            "away": {
+              "impact_score": 0,
+              "key_injuries": [],
+              "total_injuries": 0,
+              "positions_affected": {},
+              "injury_details": []
+            }
+          },
+          "advanced_stats": {
+            "home": {
+              "xGF_per_60": 0.0,
+              "xGA_per_60": 0.0,
+              "xGF_pct": 94.0725806451613,
+              "corsi_pct": 50.0,
+              "fenwick_pct": 50.0,
+              "shooting_pct": 0.0,
+              "save_pct": 0.9,
+              "pdo": 100.0
+            },
+            "away": {
+              "xGF_per_60": 0.0,
+              "xGA_per_60": 0.0,
+              "xGF_pct": 90.7181240840254,
+              "corsi_pct": 50.0,
+              "fenwick_pct": 50.0,
+              "shooting_pct": 0.0,
+              "save_pct": 0.9,
+              "pdo": 100.0
+            }
+          }
+        },
+        {
+          "game": "TOR @ DAL",
+          "home": "DAL",
+          "away": "TOR",
+          "start_time": "2026-12-10T00:30:00Z",
+          "model_probs": {
+            "home_win_prob": 0.5496941068125685,
+            "away_win_prob": 0.4503058931874315,
+            "expected_total": 6.430386930918359,
+            "over_prob": 0.5850012139233169,
+            "under_prob": 0.41499878607668306,
+            "home_cover_prob": 0.5659146875926702,
+            "away_cover_prob": 0.43408531240732984,
+            "total_line": 5.5,
+            "spread_line": -1.5,
+            "n_games": 50,
+            "avg_similarity": 0.735485650599599,
+            "confidence": 0.3,
+            "raw_confidence": 0.38134769360303156,
+            "raw_home_win_prob": 0.5938235177361872,
+            "raw_over_prob": 0.6209914389857263,
+            "goal_distribution": {
+              "1": 0.04,
+              "2": 0.02,
+              "3": 0.1,
+              "4": 0.08,
+              "5": 0.14,
+              "6": 0.12,
+              "7": 0.16,
+              "8": 0.08,
+              "9": 0.12,
+              "10": 0.06,
+              "11": 0.08
+            },
+            "ml_data_weight": 0.95
+          },
+          "market_probs": {
+            "home_win_prob": 0.6369041816941223,
+            "away_win_prob": 0.3630958183058778,
+            "over_prob": 0.5324675324675325,
+            "under_prob": 0.46753246753246747,
+            "spread_home_cover_prob": 0.4066302458405761,
+            "total_line": 5.5,
+            "spread_line": -1.5,
+            "n_books_ml": 1,
+            "n_books_total": 1,
+            "n_books_spread": 1
+          },
+          "blended_probs": {
+            "home_win_prob": 0.5874087219429003,
+            "away_win_prob": 0.4125912780570997,
+            "over_prob": 0.5256970015067748,
+            "under_prob": 0.4743029984932252,
+            "home_cover_prob": 0.42190216938175495,
+            "away_cover_prob": 0.4125912780570997,
+            "expected_total": 6.430386930918359,
+            "model_confidence": 0.3,
+            "ml_data_weight": 0.95,
+            "effective_model_weight": 0.2711226659650572,
+            "ml_model_weight": 0.4824663200680437
+          },
+          "n_similar": 50,
+          "n_bets": 0,
+          "context_indicators": {
+            "fatigue": [],
+            "goalie": [
+              {
+                "team": "TOR",
+                "type": "cold",
+                "value": 0.874,
+                "severity": "negative"
+              },
+              {
+                "team": "DAL",
+                "type": "advantage",
+                "value": 25.799999999999997,
+                "severity": "positive"
+              }
+            ],
+            "injuries": [],
+            "splits": [],
+            "advanced": []
+          },
+          "goalie_matchup": {
+            "home": {
+              "name": "Jake Oettinger",
+              "quality_score": 59.9,
+              "recent_save_pct": 0.911,
+              "recent_gaa": 2.26,
+              "recent_quality_starts": 4
+            },
+            "away": {
+              "name": "Sergei Bobrovsky",
+              "quality_score": 34.1,
+              "recent_save_pct": 0.874,
+              "recent_gaa": 3.63,
+              "recent_quality_starts": 5
+            }
+          },
+          "team_splits": {
+            "home": {
+              "games": 10,
+              "wins": 6,
+              "losses": 4,
+              "ot_losses": 0,
+              "win_pct": 0.6,
+              "goals_for": 26,
+              "goals_against": 30,
+              "gf_pg": 2.6,
+              "ga_pg": 3.0,
+              "goal_diff": -0.4
+            },
+            "away": {
+              "games": 10,
+              "wins": 5,
+              "losses": 3,
+              "ot_losses": 2,
+              "win_pct": 0.5,
+              "goals_for": 38,
+              "goals_against": 32,
+              "gf_pg": 3.8,
+              "ga_pg": 3.2,
+              "goal_diff": 0.6
+            }
+          },
+          "injuries": {
+            "home": {
+              "impact_score": 0,
+              "key_injuries": [],
+              "total_injuries": 0,
+              "positions_affected": {},
+              "injury_details": []
+            },
+            "away": {
+              "impact_score": 0,
+              "key_injuries": [],
+              "total_injuries": 0,
+              "positions_affected": {},
+              "injury_details": []
+            }
+          },
+          "advanced_stats": {
+            "home": {
+              "xGF_per_60": 0.0,
+              "xGA_per_60": 0.0,
+              "xGF_pct": 92.78486581610207,
+              "corsi_pct": 50.0,
+              "fenwick_pct": 50.0,
+              "shooting_pct": 0.0,
+              "save_pct": 0.9,
+              "pdo": 100.0
+            },
+            "away": {
+              "xGF_per_60": 0.0,
+              "xGA_per_60": 0.0,
+              "xGF_pct": 91.34667387777176,
+              "corsi_pct": 50.0,
+              "fenwick_pct": 50.0,
+              "shooting_pct": 0.0,
+              "save_pct": 0.9,
+              "pdo": 100.0
+            }
+          }
+        },
+        {
+          "game": "SJS @ LAK",
+          "home": "LAK",
+          "away": "SJS",
+          "start_time": "2026-12-10T02:30:00Z",
+          "model_probs": {
+            "home_win_prob": 0.6329481704971182,
+            "away_win_prob": 0.36705182950288184,
+            "expected_total": 6.580156450958494,
+            "over_prob": 0.5070243155902023,
+            "under_prob": 0.49297568440979767,
+            "home_cover_prob": 0.6047333180096249,
+            "away_cover_prob": 0.39526668199037507,
+            "total_line": 6.5,
+            "spread_line": -1.5,
+            "n_games": 50,
+            "avg_similarity": 0.7433821168462567,
+            "confidence": 0.3,
+            "raw_confidence": 0.4980987506788122,
+            "raw_home_win_prob": 0.6397861671357016,
+            "raw_over_prob": 0.5093752606311556,
+            "goal_distribution": {
+              "1": 0.02,
+              "2": 0.02,
+              "3": 0.12,
+              "4": 0.1,
+              "5": 0.08,
+              "6": 0.1,
+              "7": 0.28,
+              "8": 0.04,
+              "9": 0.12,
+              "10": 0.02,
+              "11": 0.06,
+              "12": 0.02,
+              "13": 0.02
+            },
+            "ml_data_weight": 0.95
+          },
+          "market_probs": {
+            "home_win_prob": 0.6574752261956054,
+            "away_win_prob": 0.34252477380439467,
+            "over_prob": 0.4675324675324675,
+            "under_prob": 0.5324675324675325,
+            "spread_home_cover_prob": 0.43650793650793646,
+            "total_line": 6.5,
+            "spread_line": -1.5,
+            "n_books_ml": 1,
+            "n_books_total": 1,
+            "n_books_spread": 1
+          },
+          "blended_probs": {
+            "home_win_prob": 0.6067063711627598,
+            "away_win_prob": 0.3932936288372402,
+            "over_prob": 0.46502581159397016,
+            "under_prob": 0.5349741884060298,
+            "home_cover_prob": 0.45832629918245016,
+            "away_cover_prob": 0.3932936288372402,
+            "expected_total": 6.580156450958494,
+            "model_confidence": 0.3,
+            "ml_data_weight": 0.95,
+            "effective_model_weight": 0.2711226659650572,
+            "ml_model_weight": 0.4824663200680437
+          },
+          "n_similar": 50,
+          "n_bets": 0,
+          "context_indicators": {
+            "fatigue": [
+              {
+                "team": "SJS",
+                "type": "B2B",
+                "severity": "medium"
+              }
+            ],
+            "goalie": [
+              {
+                "team": "LAK",
+                "type": "cold",
+                "value": 0.888,
+                "severity": "negative"
+              },
+              {
+                "team": "SJS",
+                "type": "cold",
+                "value": 0.885,
+                "severity": "negative"
+              }
+            ],
+            "injuries": [],
+            "splits": [
+              {
+                "team": "SJS",
+                "type": "weak_road",
+                "value": 0.2,
+                "severity": "negative"
+              }
+            ],
+            "advanced": []
+          },
+          "goalie_matchup": {
+            "home": {
+              "name": "Darcy Kuemper",
+              "quality_score": 42.8,
+              "recent_save_pct": 0.888,
+              "recent_gaa": 2.86,
+              "recent_quality_starts": 3
+            },
+            "away": {
+              "name": "Yaroslav Askarov",
+              "quality_score": 40.0,
+              "recent_save_pct": 0.885,
+              "recent_gaa": 3.49,
+              "recent_quality_starts": 4
+            }
+          },
+          "team_splits": {
+            "home": {
+              "games": 10,
+              "wins": 4,
+              "losses": 6,
+              "ot_losses": 0,
+              "win_pct": 0.4,
+              "goals_for": 31,
+              "goals_against": 34,
+              "gf_pg": 3.1,
+              "ga_pg": 3.4,
+              "goal_diff": -0.3
+            },
+            "away": {
+              "games": 10,
+              "wins": 2,
+              "losses": 7,
+              "ot_losses": 1,
+              "win_pct": 0.2,
+              "goals_for": 25,
+              "goals_against": 53,
+              "gf_pg": 2.5,
+              "ga_pg": 5.3,
+              "goal_diff": -2.8
+            }
+          },
+          "injuries": {
+            "home": {
+              "impact_score": 0,
+              "key_injuries": [],
+              "total_injuries": 0,
+              "positions_affected": {},
+              "injury_details": []
+            },
+            "away": {
+              "impact_score": 0,
+              "key_injuries": [],
+              "total_injuries": 0,
+              "positions_affected": {},
+              "injury_details": []
+            }
+          },
+          "advanced_stats": {
+            "home": {
+              "xGF_per_60": 0.0,
+              "xGA_per_60": 0.0,
+              "xGF_pct": 93.61942405420666,
+              "corsi_pct": 50.0,
+              "fenwick_pct": 50.0,
+              "shooting_pct": 0.0,
+              "save_pct": 0.9,
+              "pdo": 100.0
+            },
+            "away": {
+              "xGF_per_60": 0.0,
+              "xGA_per_60": 0.0,
+              "xGF_pct": 85.95584781587601,
+              "corsi_pct": 50.0,
+              "fenwick_pct": 50.0,
+              "shooting_pct": 0.0,
+              "save_pct": 0.9,
+              "pdo": 100.0
+            }
+          }
+        }
+      ],
+      "recommendations": [],
+      "parlays": [],
+      "quota_info": null,
+      "slate_date": "2026-12-09"
+    },
+    {
       "timestamp": "2026-12-09T02:11:51.413164-04:00",
       "stake": 0.5,
       "days_back": 90,
@@ -182147,6 +182668,6 @@
       "slate_date": "2026-11-09"
     }
   ],
-  "last_updated": "2026-12-09T02:11:51.627594-04:00",
-  "total_analyses": 160
+  "last_updated": "2026-12-09T07:39:46.923741-04:00",
+  "total_analyses": 161
 }
