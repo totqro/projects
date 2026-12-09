@@ -1,10 +1,173 @@
 {
-  "timestamp": "2026-12-08T18:43:54.822102-04:00",
+  "timestamp": "2026-12-08T21:58:48.774588-04:00",
   "stake": 0.5,
   "days_back": 90,
   "min_edge": 0.04,
   "n_historical_games": 550,
   "games_analyzed": [
+    {
+      "game": "SEA @ SJS",
+      "home": "SJS",
+      "away": "SEA",
+      "start_time": "2026-12-09T03:00:00Z",
+      "model_probs": {
+        "home_win_prob": 0.4645813899614552,
+        "away_win_prob": 0.5354186100385447,
+        "expected_total": 6.110183901342848,
+        "over_prob": 0.4355428718637422,
+        "under_prob": 0.5644571281362578,
+        "home_cover_prob": 0.4350198428879434,
+        "away_cover_prob": 0.5649801571120566,
+        "total_line": 6.5,
+        "spread_line": -1.5,
+        "n_games": 50,
+        "avg_similarity": 0.7245270897726958,
+        "confidence": 0.3,
+        "raw_confidence": 0.41385938372761066,
+        "raw_home_win_prob": 0.4091877236087564,
+        "raw_over_prob": 0.4099186767800293,
+        "goal_distribution": {
+          "2": 0.02,
+          "3": 0.06,
+          "4": 0.06,
+          "5": 0.36,
+          "6": 0.1,
+          "7": 0.24,
+          "8": 0.02,
+          "9": 0.06,
+          "10": 0.04,
+          "11": 0.04
+        },
+        "ml_data_weight": 0.95
+      },
+      "market_probs": {
+        "home_win_prob": 0.5634920634920635,
+        "away_win_prob": 0.43650793650793646,
+        "over_prob": 0.5043297540699688,
+        "under_prob": 0.4956702459300312,
+        "spread_home_cover_prob": 0.35527082119976705,
+        "total_line": 6.5,
+        "spread_line": -1.5,
+        "n_books_ml": 1,
+        "n_books_total": 1,
+        "n_books_spread": 1
+      },
+      "blended_probs": {
+        "home_win_prob": 0.5063559842813081,
+        "away_win_prob": 0.4936440157186919,
+        "over_prob": 0.47453162950263006,
+        "under_prob": 0.5254683704973699,
+        "home_cover_prob": 0.3515937410073597,
+        "away_cover_prob": 0.4936440157186919,
+        "expected_total": 6.110183901342848,
+        "model_confidence": 0.3,
+        "ml_data_weight": 0.95,
+        "effective_model_weight": 0.2711226659650572,
+        "ml_model_weight": 0.4824663200680437
+      },
+      "n_similar": 50,
+      "n_bets": 0,
+      "context_indicators": {
+        "fatigue": [],
+        "goalie": [
+          {
+            "team": "SEA",
+            "type": "cold",
+            "value": 0.873,
+            "severity": "negative"
+          },
+          {
+            "team": "SJS",
+            "type": "advantage",
+            "value": 11.299999999999997,
+            "severity": "positive"
+          }
+        ],
+        "injuries": [],
+        "splits": [],
+        "advanced": []
+      },
+      "goalie_matchup": {
+        "home": {
+          "name": "Yaroslav Askarov",
+          "quality_score": 42.9,
+          "recent_save_pct": 0.899,
+          "recent_gaa": 3.04,
+          "recent_quality_starts": 5
+        },
+        "away": {
+          "name": "Joey Daccord",
+          "quality_score": 31.6,
+          "recent_save_pct": 0.873,
+          "recent_gaa": 3.49,
+          "recent_quality_starts": 5
+        }
+      },
+      "team_splits": {
+        "home": {
+          "games": 10,
+          "wins": 5,
+          "losses": 5,
+          "ot_losses": 0,
+          "win_pct": 0.5,
+          "goals_for": 26,
+          "goals_against": 30,
+          "gf_pg": 2.6,
+          "ga_pg": 3.0,
+          "goal_diff": -0.4
+        },
+        "away": {
+          "games": 10,
+          "wins": 4,
+          "losses": 4,
+          "ot_losses": 2,
+          "win_pct": 0.4,
+          "goals_for": 34,
+          "goals_against": 44,
+          "gf_pg": 3.4,
+          "ga_pg": 4.4,
+          "goal_diff": -1.0
+        }
+      },
+      "injuries": {
+        "home": {
+          "impact_score": 0,
+          "key_injuries": [],
+          "total_injuries": 0,
+          "positions_affected": {},
+          "injury_details": []
+        },
+        "away": {
+          "impact_score": 0,
+          "key_injuries": [],
+          "total_injuries": 0,
+          "positions_affected": {},
+          "injury_details": []
+        }
+      },
+      "advanced_stats": {
+        "home": {
+          "xGF_per_60": 0.0,
+          "xGA_per_60": 0.0,
+          "xGF_pct": 86.04759682687822,
+          "corsi_pct": 50.0,
+          "fenwick_pct": 50.0,
+          "shooting_pct": 0.0,
+          "save_pct": 0.9,
+          "pdo": 100.0
+        },
+        "away": {
+          "xGF_per_60": 0.0,
+          "xGA_per_60": 0.0,
+          "xGF_pct": 85.60361523563589,
+          "corsi_pct": 50.0,
+          "fenwick_pct": 50.0,
+          "shooting_pct": 0.0,
+          "save_pct": 0.9,
+          "pdo": 100.0
+        }
+      }
+    },
     {
       "game": "NYR @ CAR",
       "home": "CAR",
@@ -161,7 +324,8 @@
           "save_pct": 0.9,
           "pdo": 100.0
         }
-      }
+      },
+      "started": true
     },
     {
       "game": "BOS @ FLA",
@@ -319,7 +483,8 @@
           "save_pct": 0.9,
           "pdo": 100.0
         }
-      }
+      },
+      "started": true
     },
     {
       "game": "VGK @ MTL",
@@ -484,7 +649,8 @@
           "save_pct": 0.9,
           "pdo": 100.0
         }
-      }
+      },
+      "started": true
     },
     {
       "game": "ANA @ OTT",
@@ -648,7 +814,8 @@
           "save_pct": 0.9,
           "pdo": 100.0
         }
-      }
+      },
+      "started": true
     },
     {
       "game": "PHI @ WPG",
@@ -811,7 +978,8 @@
           "save_pct": 0.9,
           "pdo": 100.0
         }
-      }
+      },
+      "started": true
     },
     {
       "game": "CHI @ PIT",
@@ -983,7 +1151,8 @@
           "save_pct": 0.9,
           "pdo": 100.0
         }
-      }
+      },
+      "started": true
     },
     {
       "game": "EDM @ MIN",
@@ -1140,7 +1309,8 @@
           "save_pct": 0.9,
           "pdo": 100.0
         }
-      }
+      },
+      "started": true
     },
     {
       "game": "COL @ STL",
@@ -1289,7 +1459,8 @@
           "save_pct": 0.9,
           "pdo": 100.0
         }
-      }
+      },
+      "started": true
     },
     {
       "game": "NSH @ CGY",
@@ -1453,170 +1624,8 @@
           "save_pct": 0.9,
           "pdo": 100.0
         }
-      }
-    },
-    {
-      "game": "SEA @ SJS",
-      "home": "SJS",
-      "away": "SEA",
-      "start_time": "2026-12-09T03:10:00Z",
-      "model_probs": {
-        "home_win_prob": 0.4645813899614552,
-        "away_win_prob": 0.5354186100385447,
-        "expected_total": 6.110538573096922,
-        "over_prob": 0.4354873261517979,
-        "under_prob": 0.564512673848202,
-        "home_cover_prob": 0.43503193076734825,
-        "away_cover_prob": 0.5649680692326517,
-        "total_line": 6.5,
-        "spread_line": -1.5,
-        "n_games": 50,
-        "avg_similarity": 0.7263428914748258,
-        "confidence": 0.3,
-        "raw_confidence": 0.4166287679717941,
-        "raw_home_win_prob": 0.40934496253624203,
-        "raw_over_prob": 0.4099804113979017,
-        "goal_distribution": {
-          "2": 0.02,
-          "3": 0.06,
-          "4": 0.06,
-          "5": 0.36,
-          "6": 0.1,
-          "7": 0.24,
-          "8": 0.02,
-          "9": 0.06,
-          "10": 0.04,
-          "11": 0.04
-        },
-        "ml_data_weight": 0.95
       },
-      "market_probs": {
-        "home_win_prob": 0.5628106809724941,
-        "away_win_prob": 0.43718931902750596,
-        "over_prob": 0.504126508510168,
-        "under_prob": 0.49587349148983195,
-        "spread_home_cover_prob": 0.3514675866771336,
-        "total_line": 6.5,
-        "spread_line": -1.5,
-        "n_books_ml": 16,
-        "n_books_total": 15,
-        "n_books_spread": 15
-      },
-      "blended_probs": {
-        "home_win_prob": 0.5060534665906044,
-        "away_win_prob": 0.49394653340939565,
-        "over_prob": 0.4743231269165234,
-        "under_prob": 0.5256768730834767,
-        "home_cover_prob": 0.3475344962386411,
-        "away_cover_prob": 0.49394653340939565,
-        "expected_total": 6.110538573096922,
-        "model_confidence": 0.3,
-        "ml_data_weight": 0.95,
-        "effective_model_weight": 0.2711226659650572,
-        "ml_model_weight": 0.4824663200680437
-      },
-      "n_similar": 50,
-      "n_bets": 0,
-      "context_indicators": {
-        "fatigue": [],
-        "goalie": [
-          {
-            "team": "SEA",
-            "type": "cold",
-            "value": 0.873,
-            "severity": "negative"
-          },
-          {
-            "team": "SJS",
-            "type": "advantage",
-            "value": 11.299999999999997,
-            "severity": "positive"
-          }
-        ],
-        "injuries": [],
-        "splits": [],
-        "advanced": []
-      },
-      "goalie_matchup": {
-        "home": {
-          "name": "Yaroslav Askarov",
-          "quality_score": 42.9,
-          "recent_save_pct": 0.899,
-          "recent_gaa": 3.04,
-          "recent_quality_starts": 5
-        },
-        "away": {
-          "name": "Joey Daccord",
-          "quality_score": 31.6,
-          "recent_save_pct": 0.873,
-          "recent_gaa": 3.49,
-          "recent_quality_starts": 5
-        }
-      },
-      "team_splits": {
-        "home": {
-          "games": 10,
-          "wins": 5,
-          "losses": 5,
-          "ot_losses": 0,
-          "win_pct": 0.5,
-          "goals_for": 26,
-          "goals_against": 30,
-          "gf_pg": 2.6,
-          "ga_pg": 3.0,
-          "goal_diff": -0.4
-        },
-        "away": {
-          "games": 10,
-          "wins": 4,
-          "losses": 4,
-          "ot_losses": 2,
-          "win_pct": 0.4,
-          "goals_for": 34,
-          "goals_against": 44,
-          "gf_pg": 3.4,
-          "ga_pg": 4.4,
-          "goal_diff": -1.0
-        }
-      },
-      "injuries": {
-        "home": {
-          "impact_score": 0,
-          "key_injuries": [],
-          "total_injuries": 0,
-          "positions_affected": {},
-          "injury_details": []
-        },
-        "away": {
-          "impact_score": 0,
-          "key_injuries": [],
-          "total_injuries": 0,
-          "positions_affected": {},
-          "injury_details": []
-        }
-      },
-      "advanced_stats": {
-        "home": {
-          "xGF_per_60": 0.0,
-          "xGA_per_60": 0.0,
-          "xGF_pct": 86.04759682687822,
-          "corsi_pct": 50.0,
-          "fenwick_pct": 50.0,
-          "shooting_pct": 0.0,
-          "save_pct": 0.9,
-          "pdo": 100.0
-        },
-        "away": {
-          "xGF_per_60": 0.0,
-          "xGA_per_60": 0.0,
-          "xGF_pct": 85.60361523563589,
-          "corsi_pct": 50.0,
-          "fenwick_pct": 50.0,
-          "shooting_pct": 0.0,
-          "save_pct": 0.9,
-          "pdo": 100.0
-        }
-      }
+      "started": true
     }
   ],
   "recommendations": [
@@ -1788,30 +1797,6 @@
     }
   ],
   "parlays": [],
-  "quota_info": {
-    "total_keys": 3,
-    "total_remaining": 1404,
-    "total_used": 96,
-    "keys": [
-      {
-        "index": 0,
-        "used": 96,
-        "remaining": 404,
-        "last_updated": "2026-12-08T22:43:48.689562"
-      },
-      {
-        "index": 1,
-        "used": 0,
-        "remaining": 500,
-        "last_updated": "Never"
-      },
-      {
-        "index": 2,
-        "used": 0,
-        "remaining": 500,
-        "last_updated": "Never"
-      }
-    ]
-  },
+  "quota_info": null,
   "slate_date": "2026-12-08"
 }
