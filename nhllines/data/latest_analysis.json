@@ -1,31 +1,188 @@
 {
-  "timestamp": "2026-12-11T07:12:03.518572-04:00",
+  "timestamp": "2026-12-11T07:39:59.370353-04:00",
   "stake": 0.5,
   "days_back": 90,
   "min_edge": 0.04,
   "n_historical_games": 574,
   "games_analyzed": [
     {
+      "game": "NYR @ DET",
+      "home": "DET",
+      "away": "NYR",
+      "start_time": "2026-12-12T00:00:00Z",
+      "model_probs": {
+        "home_win_prob": 0.4766663000979102,
+        "away_win_prob": 0.5233336999020898,
+        "expected_total": 6.319885048244358,
+        "over_prob": 0.5651418012375509,
+        "under_prob": 0.43485819876244913,
+        "home_cover_prob": 0.43937313435304715,
+        "away_cover_prob": 0.5606268656469529,
+        "total_line": 5.5,
+        "spread_line": -1.5,
+        "n_games": 50,
+        "avg_similarity": 0.7285966288030881,
+        "confidence": 0.3,
+        "raw_confidence": 0.42304977442290165,
+        "raw_home_win_prob": 0.4157046894510865,
+        "raw_over_prob": 0.5905728558855645,
+        "goal_distribution": {
+          "2": 0.06,
+          "3": 0.04,
+          "4": 0.06,
+          "5": 0.28,
+          "6": 0.1,
+          "7": 0.24,
+          "8": 0.06,
+          "9": 0.08,
+          "11": 0.04,
+          "13": 0.04
+        },
+        "ml_data_weight": 0.95
+      },
+      "market_probs": {
+        "home_win_prob": 0.5173641257162701,
+        "away_win_prob": 0.4826358742837298,
+        "over_prob": 0.551441114716549,
+        "under_prob": 0.448558885283451,
+        "spread_home_cover_prob": 0.299837925445705,
+        "total_line": 5.5,
+        "spread_line": -1.5,
+        "n_books_ml": 1,
+        "n_books_total": 1,
+        "n_books_spread": 1
+      },
+      "blended_probs": {
+        "home_win_prob": 0.48992487787053723,
+        "away_win_prob": 0.5100751221294628,
+        "over_prob": 0.5348429868197108,
+        "under_prob": 0.46515701318028924,
+        "home_cover_prob": 0.30091054402135714,
+        "away_cover_prob": 0.5100751221294628,
+        "expected_total": 6.319885048244358,
+        "model_confidence": 0.3,
+        "ml_data_weight": 0.95,
+        "effective_model_weight": 0.2711226659650572,
+        "ml_model_weight": 0.4824663200680437
+      },
+      "n_similar": 50,
+      "n_bets": 0,
+      "context_indicators": {
+        "fatigue": [],
+        "goalie": [
+          {
+            "team": "NYR",
+            "type": "advantage",
+            "value": 19.999999999999996,
+            "severity": "positive"
+          }
+        ],
+        "injuries": [],
+        "splits": [],
+        "advanced": []
+      },
+      "goalie_matchup": {
+        "home": {
+          "name": "Samuel Montembeault",
+          "quality_score": 30.8,
+          "recent_save_pct": 0.9,
+          "recent_gaa": 3.0,
+          "recent_quality_starts": 0
+        },
+        "away": {
+          "name": "Dylan Garand",
+          "quality_score": 50.8,
+          "recent_save_pct": 0.898,
+          "recent_gaa": 2.82,
+          "recent_quality_starts": 3
+        }
+      },
+      "team_splits": {
+        "home": {
+          "games": 10,
+          "wins": 3,
+          "losses": 6,
+          "ot_losses": 1,
+          "win_pct": 0.3,
+          "goals_for": 24,
+          "goals_against": 29,
+          "gf_pg": 2.4,
+          "ga_pg": 2.9,
+          "goal_diff": -0.5
+        },
+        "away": {
+          "games": 10,
+          "wins": 3,
+          "losses": 6,
+          "ot_losses": 1,
+          "win_pct": 0.3,
+          "goals_for": 23,
+          "goals_against": 34,
+          "gf_pg": 2.3,
+          "ga_pg": 3.4,
+          "goal_diff": -1.1
+        }
+      },
+      "injuries": {
+        "home": {
+          "impact_score": 0,
+          "key_injuries": [],
+          "total_injuries": 0,
+          "positions_affected": {},
+          "injury_details": []
+        },
+        "away": {
+          "impact_score": 0,
+          "key_injuries": [],
+          "total_injuries": 0,
+          "positions_affected": {},
+          "injury_details": []
+        }
+      },
+      "advanced_stats": {
+        "home": {
+          "xGF_per_60": 0.0,
+          "xGA_per_60": 0.0,
+          "xGF_pct": 90.25096525096525,
+          "corsi_pct": 50.0,
+          "fenwick_pct": 50.0,
+          "shooting_pct": 0.0,
+          "save_pct": 0.9,
+          "pdo": 100.0
+        },
+        "away": {
+          "xGF_per_60": 0.0,
+          "xGA_per_60": 0.0,
+          "xGF_pct": 90.49107142857143,
+          "corsi_pct": 50.0,
+          "fenwick_pct": 50.0,
+          "shooting_pct": 0.0,
+          "save_pct": 0.9,
+          "pdo": 100.0
+        }
+      }
+    },
+    {
       "game": "CGY @ PHI",
       "home": "PHI",
       "away": "CGY",
-      "start_time": "2026-12-12T00:10:00Z",
+      "start_time": "2026-12-12T00:00:00Z",
       "model_probs": {
         "home_win_prob": 0.502680424344806,
         "away_win_prob": 0.497319575655194,
         "expected_total": 6.055628336875223,
-        "over_prob": 0.48661590707306057,
-        "under_prob": 0.5133840929269394,
+        "over_prob": 0.5348974370049853,
+        "under_prob": 0.46510256299501473,
         "home_cover_prob": 0.5021859746521595,
         "away_cover_prob": 0.49781402534784047,
-        "total_line": 6.0,
+        "total_line": 5.5,
         "spread_line": -1.5,
         "n_games": 50,
         "avg_similarity": 0.7456918767317094,
         "confidence": 0.3,
         "raw_confidence": 0.3245024368997127,
         "raw_home_win_prob": 0.5032156097642132,
-        "raw_over_prob": 0.4803117479617224,
+        "raw_over_prob": 0.5513347851807826,
         "goal_distribution": {
           "2": 0.06,
           "3": 0.02,
@@ -41,24 +198,24 @@
         "ml_data_weight": 0.95
       },
       "market_probs": {
-        "home_win_prob": 0.6291177814097616,
-        "away_win_prob": 0.3708822185902384,
-        "over_prob": 0.5224927855282168,
-        "under_prob": 0.47750721447178324,
-        "spread_home_cover_prob": 0.40743971579599697,
+        "home_win_prob": 0.6309403437815976,
+        "away_win_prob": 0.3690596562184025,
+        "over_prob": 0.5427435387673957,
+        "under_prob": 0.4572564612326043,
+        "spread_home_cover_prob": 0.3962430290578221,
         "total_line": 5.5,
         "spread_line": -1.5,
-        "n_books_ml": 15,
-        "n_books_total": 14,
-        "n_books_spread": 14
+        "n_books_ml": 1,
+        "n_books_total": 1,
+        "n_books_spread": 1
       },
       "blended_probs": {
-        "home_win_prob": 0.5520152888860693,
-        "away_win_prob": 0.4479847111139307,
-        "over_prob": 0.5018098490735314,
-        "under_prob": 0.49819015092646857,
-        "home_cover_prob": 0.4113688273535114,
-        "away_cover_prob": 0.4479847111139307,
+        "home_win_prob": 0.5532650682648713,
+        "away_win_prob": 0.4467349317351287,
+        "over_prob": 0.5214083989367472,
+        "under_prob": 0.4785916010632528,
+        "home_cover_prob": 0.4043660451326963,
+        "away_cover_prob": 0.4467349317351287,
         "expected_total": 6.055628336875223,
         "model_confidence": 0.3,
         "ml_data_weight": 0.95,
@@ -66,7 +223,7 @@
         "ml_model_weight": 0.4824663200680437
       },
       "n_similar": 50,
-      "n_bets": 1,
+      "n_bets": 0,
       "context_indicators": {
         "fatigue": [
           {
@@ -178,7 +335,7 @@
       "game": "NYI @ CAR",
       "home": "CAR",
       "away": "NYI",
-      "start_time": "2026-12-12T00:10:00Z",
+      "start_time": "2026-12-12T00:00:00Z",
       "model_probs": {
         "home_win_prob": 0.6946613170266787,
         "away_win_prob": 0.30533868297332134,
@@ -188,7 +345,7 @@
         "home_cover_prob": 0.597729120495853,
         "away_cover_prob": 0.40227087950414697,
         "total_line": 6.5,
-        "spread_line": -2.5,
+        "spread_line": -1.5,
         "n_games": 50,
         "avg_similarity": 0.6942707723061045,
         "confidence": 0.3,
@@ -208,24 +365,24 @@
         "ml_data_weight": 0.95
       },
       "market_probs": {
-        "home_win_prob": 0.7737703696579931,
-        "away_win_prob": 0.22622963034200702,
-        "over_prob": 0.493438356943925,
-        "under_prob": 0.506561643056075,
-        "spread_home_cover_prob": 0.5469323189494962,
+        "home_win_prob": 0.7659021045164341,
+        "away_win_prob": 0.23409789548356585,
+        "over_prob": 0.4739134147382802,
+        "under_prob": 0.5260865852617198,
+        "spread_home_cover_prob": 0.5829926410466066,
         "total_line": 6.5,
         "spread_line": -1.5,
-        "n_books_ml": 15,
-        "n_books_total": 14,
-        "n_books_spread": 14
+        "n_books_ml": 1,
+        "n_books_total": 1,
+        "n_books_spread": 1
       },
       "blended_probs": {
-        "home_win_prob": 0.6934976529929989,
-        "away_win_prob": 0.3065023470070011,
-        "over_prob": 0.49262160357051143,
-        "under_prob": 0.5073783964294886,
-        "home_cover_prob": 0.5385454955322739,
-        "away_cover_prob": 0.3065023470070011,
+        "home_win_prob": 0.6894255607796075,
+        "away_win_prob": 0.3105744392203925,
+        "over_prob": 0.47443994871104295,
+        "under_prob": 0.5255600512889571,
+        "home_cover_prob": 0.5759617403064454,
+        "away_cover_prob": 0.3105744392203925,
         "expected_total": 6.758595045898284,
         "model_confidence": 0.3,
         "ml_data_weight": 0.95,
@@ -233,7 +390,7 @@
         "ml_model_weight": 0.4824663200680437
       },
       "n_similar": 50,
-      "n_bets": 1,
+      "n_bets": 0,
       "context_indicators": {
         "fatigue": [
           {
@@ -336,167 +493,10 @@
       }
     },
     {
-      "game": "NYR @ DET",
-      "home": "DET",
-      "away": "NYR",
-      "start_time": "2026-12-12T00:10:00Z",
-      "model_probs": {
-        "home_win_prob": 0.4766663000979102,
-        "away_win_prob": 0.5233336999020898,
-        "expected_total": 6.319885048244358,
-        "over_prob": 0.514279568948923,
-        "under_prob": 0.485720431051077,
-        "home_cover_prob": 0.43937313435304715,
-        "away_cover_prob": 0.5606268656469529,
-        "total_line": 6.0,
-        "spread_line": -1.5,
-        "n_games": 50,
-        "avg_similarity": 0.7285966288030881,
-        "confidence": 0.3,
-        "raw_confidence": 0.42304977442290165,
-        "raw_home_win_prob": 0.4157046894510865,
-        "raw_over_prob": 0.5198542459058262,
-        "goal_distribution": {
-          "2": 0.06,
-          "3": 0.04,
-          "4": 0.06,
-          "5": 0.28,
-          "6": 0.1,
-          "7": 0.24,
-          "8": 0.06,
-          "9": 0.08,
-          "11": 0.04,
-          "13": 0.04
-        },
-        "ml_data_weight": 0.95
-      },
-      "market_probs": {
-        "home_win_prob": 0.5151165180328456,
-        "away_win_prob": 0.4848834819671544,
-        "over_prob": 0.5270582068995203,
-        "under_prob": 0.4729417931004797,
-        "spread_home_cover_prob": 0.30530447590892834,
-        "total_line": 5.5,
-        "spread_line": -1.5,
-        "n_books_ml": 14,
-        "n_books_total": 14,
-        "n_books_spread": 14
-      },
-      "blended_probs": {
-        "home_win_prob": 0.488438776847384,
-        "away_win_prob": 0.511561223152616,
-        "over_prob": 0.5094294774577683,
-        "under_prob": 0.49057052254223166,
-        "home_cover_prob": 0.3051914098964032,
-        "away_cover_prob": 0.511561223152616,
-        "expected_total": 6.319885048244358,
-        "model_confidence": 0.3,
-        "ml_data_weight": 0.95,
-        "effective_model_weight": 0.2711226659650572,
-        "ml_model_weight": 0.4824663200680437
-      },
-      "n_similar": 50,
-      "n_bets": 0,
-      "context_indicators": {
-        "fatigue": [],
-        "goalie": [
-          {
-            "team": "NYR",
-            "type": "advantage",
-            "value": 19.999999999999996,
-            "severity": "positive"
-          }
-        ],
-        "injuries": [],
-        "splits": [],
-        "advanced": []
-      },
-      "goalie_matchup": {
-        "home": {
-          "name": "Samuel Montembeault",
-          "quality_score": 30.8,
-          "recent_save_pct": 0.9,
-          "recent_gaa": 3.0,
-          "recent_quality_starts": 0
-        },
-        "away": {
-          "name": "Dylan Garand",
-          "quality_score": 50.8,
-          "recent_save_pct": 0.898,
-          "recent_gaa": 2.82,
-          "recent_quality_starts": 3
-        }
-      },
-      "team_splits": {
-        "home": {
-          "games": 10,
-          "wins": 3,
-          "losses": 6,
-          "ot_losses": 1,
-          "win_pct": 0.3,
-          "goals_for": 24,
-          "goals_against": 29,
-          "gf_pg": 2.4,
-          "ga_pg": 2.9,
-          "goal_diff": -0.5
-        },
-        "away": {
-          "games": 10,
-          "wins": 3,
-          "losses": 6,
-          "ot_losses": 1,
-          "win_pct": 0.3,
-          "goals_for": 23,
-          "goals_against": 34,
-          "gf_pg": 2.3,
-          "ga_pg": 3.4,
-          "goal_diff": -1.1
-        }
-      },
-      "injuries": {
-        "home": {
-          "impact_score": 0,
-          "key_injuries": [],
-          "total_injuries": 0,
-          "positions_affected": {},
-          "injury_details": []
-        },
-        "away": {
-          "impact_score": 0,
-          "key_injuries": [],
-          "total_injuries": 0,
-          "positions_affected": {},
-          "injury_details": []
-        }
-      },
-      "advanced_stats": {
-        "home": {
-          "xGF_per_60": 0.0,
-          "xGA_per_60": 0.0,
-          "xGF_pct": 90.25096525096525,
-          "corsi_pct": 50.0,
-          "fenwick_pct": 50.0,
-          "shooting_pct": 0.0,
-          "save_pct": 0.9,
-          "pdo": 100.0
-        },
-        "away": {
-          "xGF_per_60": 0.0,
-          "xGA_per_60": 0.0,
-          "xGF_pct": 90.49107142857143,
-          "corsi_pct": 50.0,
-          "fenwick_pct": 50.0,
-          "shooting_pct": 0.0,
-          "save_pct": 0.9,
-          "pdo": 100.0
-        }
-      }
-    },
-    {
       "game": "LAK @ SJS",
       "home": "SJS",
       "away": "LAK",
-      "start_time": "2026-12-12T03:10:00Z",
+      "start_time": "2026-12-12T03:00:00Z",
       "model_probs": {
         "home_win_prob": 0.4869560601014355,
         "away_win_prob": 0.5130439398985644,
@@ -528,24 +528,24 @@
         "ml_data_weight": 0.95
       },
       "market_probs": {
-        "home_win_prob": 0.4473713678298036,
-        "away_win_prob": 0.5526286321701964,
-        "over_prob": 0.48989489950133286,
-        "under_prob": 0.5101051004986672,
-        "spread_home_cover_prob": 0.6563026103271835,
+        "home_win_prob": 0.448558885283451,
+        "away_win_prob": 0.551441114716549,
+        "over_prob": 0.4891657638136511,
+        "under_prob": 0.5108342361863489,
+        "spread_home_cover_prob": 0.6636481241914618,
         "total_line": 6.5,
         "spread_line": 1.5,
-        "n_books_ml": 14,
-        "n_books_total": 13,
-        "n_books_spread": 13
+        "n_books_ml": 1,
+        "n_books_total": 1,
+        "n_books_spread": 1
       },
       "blended_probs": {
-        "home_win_prob": 0.44998871555661846,
-        "away_win_prob": 0.5500112844433815,
-        "over_prob": 0.47521668202106637,
-        "under_prob": 0.5247833179789336,
-        "home_cover_prob": 0.44998871555661846,
-        "away_cover_prob": 0.5500112844433815,
+        "home_win_prob": 0.4507738930214815,
+        "away_win_prob": 0.5492261069785185,
+        "over_prob": 0.47453770979776744,
+        "under_prob": 0.5254622902022326,
+        "home_cover_prob": 0.4507738930214815,
+        "away_cover_prob": 0.5492261069785185,
         "expected_total": 6.44890496357297,
         "model_confidence": 0.3,
         "ml_data_weight": 0.95,
@@ -650,199 +650,8 @@
       }
     }
   ],
-  "recommendations": [
-    {
-      "game": "NYI @ CAR",
-      "bet_type": "Moneyline",
-      "pick": "NYI ML",
-      "book": "betmgm",
-      "odds": 350,
-      "ev": 0.18963028076575245,
-      "roi": 0.3792605615315049,
-      "edge": 0.08428012478477886,
-      "true_prob": 0.3065023470070011,
-      "implied_prob": 0.2222222222222222,
-      "american_odds": 350,
-      "decimal_odds": 4.5,
-      "stake": 0.5,
-      "profit_if_win": 1.75,
-      "loss_if_lose": 0.5,
-      "is_positive_ev": true,
-      "confidence": 0.95,
-      "kelly_fraction": 0.027090040109393206,
-      "kelly_stake": 2.71,
-      "all_book_odds": [
-        {
-          "book": "betmgm",
-          "odds": 350
-        },
-        {
-          "book": "ballybet",
-          "odds": 340
-        },
-        {
-          "book": "betparx",
-          "odds": 340
-        },
-        {
-          "book": "betrivers",
-          "odds": 340
-        },
-        {
-          "book": "fliff",
-          "odds": 330
-        },
-        {
-          "book": "lowvig",
-          "odds": 328
-        },
-        {
-          "book": "betonlineag",
-          "odds": 328
-        },
-        {
-          "book": "betwhale",
-          "odds": 320
-        },
-        {
-          "book": "espnbet",
-          "odds": 320
-        },
-        {
-          "book": "betus",
-          "odds": 317
-        },
-        {
-          "book": "fanduel",
-          "odds": 315
-        },
-        {
-          "book": "draftkings",
-          "odds": 310
-        },
-        {
-          "book": "bovada",
-          "odds": 310
-        },
-        {
-          "book": "mybookieag",
-          "odds": 310
-        },
-        {
-          "book": "hardrockbet",
-          "odds": 300
-        }
-      ]
-    },
-    {
-      "game": "CGY @ PHI",
-      "bet_type": "Moneyline",
-      "pick": "CGY ML",
-      "book": "bovada",
-      "odds": 168,
-      "ev": 0.10029951289266703,
-      "roi": 0.20059902578533406,
-      "edge": 0.0748503827557217,
-      "true_prob": 0.4479847111139307,
-      "implied_prob": 0.373134328358209,
-      "american_odds": 168,
-      "decimal_odds": 2.6799999999999997,
-      "stake": 0.5,
-      "profit_if_win": 0.8399999999999999,
-      "loss_if_lose": 0.5,
-      "is_positive_ev": true,
-      "confidence": 0.95,
-      "kelly_fraction": 0.029851045503769956,
-      "kelly_stake": 2.99,
-      "all_book_odds": [
-        {
-          "book": "bovada",
-          "odds": 168
-        },
-        {
-          "book": "draftkings",
-          "odds": 160
-        },
-        {
-          "book": "betrivers",
-          "odds": 160
-        },
-        {
-          "book": "ballybet",
-          "odds": 160
-        },
-        {
-          "book": "betparx",
-          "odds": 160
-        },
-        {
-          "book": "betonlineag",
-          "odds": 160
-        },
-        {
-          "book": "lowvig",
-          "odds": 160
-        },
-        {
-          "book": "hardrockbet",
-          "odds": 160
-        },
-        {
-          "book": "espnbet",
-          "odds": 160
-        },
-        {
-          "book": "fanduel",
-          "odds": 158
-        },
-        {
-          "book": "betus",
-          "odds": 158
-        },
-        {
-          "book": "betmgm",
-          "odds": 155
-        },
-        {
-          "book": "mybookieag",
-          "odds": 155
-        },
-        {
-          "book": "fliff",
-          "odds": 155
-        },
-        {
-          "book": "betwhale",
-          "odds": 152
-        }
-      ]
-    }
-  ],
+  "recommendations": [],
   "parlays": [],
-  "quota_info": {
-    "total_keys": 3,
-    "total_remaining": 1374,
-    "total_used": 126,
-    "keys": [
-      {
-        "index": 0,
-        "used": 126,
-        "remaining": 374,
-        "last_updated": "2026-12-11T11:12:00.898547"
-      },
-      {
-        "index": 1,
-        "used": 0,
-        "remaining": 500,
-        "last_updated": "Never"
-      },
-      {
-        "index": 2,
-        "used": 0,
-        "remaining": 500,
-        "last_updated": "Never"
-      }
-    ]
-  },
+  "quota_info": null,
   "slate_date": "2026-12-11"
 }
