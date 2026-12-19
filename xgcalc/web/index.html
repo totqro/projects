@@ -58,6 +58,7 @@ kbd{font-family:var(--body); font-size:11px; border:1px solid var(--line-2); bor
 #clock.run{color:var(--ok); text-shadow:0 0 10px rgba(0,255,136,.35)}
 #clock.stop{color:var(--warn)}
 #runTag{font-family:var(--label); font-size:11px; letter-spacing:.14em}
+#bRate[aria-pressed="true"]{border-color:var(--warn); color:var(--warn); background:rgba(255,176,0,.12)}
 #setBox{width:92px; font-family:var(--head); font-size:18px}
 .ctl{display:flex; gap:6px; align-items:center}
 #light{font-family:var(--label); font-size:12px; letter-spacing:.06em; padding:4px 9px; border:1px solid var(--line)}
@@ -282,6 +283,7 @@ tr.row.sel td:first-child{box-shadow:inset 3px 0 0 var(--warn)}
   <div class="ctl">
     <button id="bRun" title="Tab">Start <kbd>Tab</kbd></button>
     <button id="bSet" title="=">Set <kbd>=</kbd></button>
+    <button id="bRate" aria-pressed="false" title="v: run the clock at double speed, for tagging video played at 2x">2x <kbd>v</kbd></button>
     <button id="bNext" title="]">End per <kbd>]</kbd></button>
     <button id="bEnd" title="End the game here, even tied">End game</button>
     <select id="strSel" title="e cycles EV / PP / PK" aria-label="Strength">
@@ -569,34 +571,42 @@ const posOf = n => (rosterMap()[n] || {}).pos || "?";
 /* ================================================================
    Clock. The scoreboard counts down. Operations are appended with the
    wall time they happened: set (a period start or a typed scoreboard
-   reading), run, pause.
+   reading), run, pause, rate (2 while tagging video played at 2x, so
+   the clock counts two seconds for each real one; 1 otherwise).
 
    pred(w) replays them. corrected(w) also honours the next typed
    reading in the same period: the clock cannot read lower than it,
-   and cannot have run faster than real time to reach it. That one
+   and cannot have run faster than its rate to reach it. That one
    rule repairs both live mistakes after the fact:
      missed a pause: events in the stoppage snap to the reading
      missed a resume: events in play count down to the reading
 ================================================================= */
 const periodLen = p => (p <= 3 ? S.periodMin : S.otMin) * 60;
 function pred(w){
-  let p = 1, v = periodLen(1), run = false, last = null;
+  let p = 1, v = periodLen(1), run = false, last = null, rate = 1;
   for(const op of G.clock){
     if(op.w > w) break;
-    if(run && last !== null) v = Math.max(0, v - (op.w-last)/1000);
+    if(run && last !== null) v = Math.max(0, v - rate*(op.w-last)/1000);
     last = op.w;
     if(op.k === "set"){ p = op.p; v = op.s; }
     else if(op.k === "run") run = true;
     else if(op.k === "pause") run = false;
+    else if(op.k === "rate") rate = op.r;
   }
-  if(run && last !== null) v = Math.max(0, v - (w-last)/1000);
-  return {p, v, run};
+  if(run && last !== null) v = Math.max(0, v - rate*(w-last)/1000);
+  return {p, v, run, rate};
+}
+/* The most the clock can count down between two wall times. */
+function maxRun(w0, w1){
+  let t = 0, last = w0, rate = pred(w0).rate;
+  for(const op of G.clock) if(op.k === "rate" && op.w > w0 && op.w < w1){ t += rate*(op.w-last); last = op.w; rate = op.r; }
+  return (t + rate*(w1-last))/1000;
 }
 function corrected(w){
   const c = pred(w);
   const next = G.clock.find(op => op.w > w && op.k === "set");
   if(next && next.sync && next.p === c.p)
-    c.v = Math.min(Math.max(c.v, next.s), next.s + (next.w - w)/1000);
+    c.v = Math.min(Math.max(c.v, next.s), next.s + maxRun(w, next.w));
   return c;
 }
 const now = () => pred(Date.now());
@@ -615,6 +625,7 @@ function toggleOppEN(sec){
   mutate(() => { const x = {w:Date.now(), p:c.p, on}; if(sec !== null && sec !== undefined) x.s = sec; G.enOps.push(x); });
 }
 function toggleClock(){ if(G.over) return; G.clock.push({w:Date.now(), k: now().run ? "pause" : "run"}); saveGame(); render(); }
+function toggleRate(){ if(G.over) return; G.clock.push({w:Date.now(), k:"rate", r: now().rate === 2 ? 1 : 2}); saveGame(); render(); }
 function syncClock(sec){ const c = now(); G.clock.push({w:Date.now(), k:"set", p:c.p, s:sec, sync:true}); saveGame(); render(); }
 /* Ending a period opens the print dialog on that period's report PDF; ending
    the game follows it with the full game's. A page can't save a PDF by itself,
@@ -1407,7 +1418,8 @@ function renderTop(D){
   $("per").textContent = G.over ? "FINAL" : G.soOn ? "SO" : perLabel(c.p);
   clk.textContent = fmt(c.v);
   clk.className = "mono " + (c.run ? "run" : "stop");
-  $("runTag").textContent = G.over ? (G.so.length ? "SHOOTOUT" : c.p >= 4 ? "OVERTIME" : "") : G.soOn ? "SHOOTOUT" : c.run ? "RUNNING" : "PAUSED";
+  $("runTag").textContent = G.over ? (G.so.length ? "SHOOTOUT" : c.p >= 4 ? "OVERTIME" : "") : G.soOn ? "SHOOTOUT" : c.run ? (c.rate === 2 ? "RUNNING 2X" : "RUNNING") : "PAUSED";
+  $("bRate").setAttribute("aria-pressed", String(c.rate === 2));
   $("bRun").innerHTML = (c.run ? "Pause" : "Start") + " <kbd>Tab</kbd>";
   const st = G.soOn || G.over ? null : possStint(c.p, c.v - 0.01), pe = $("poss");
   pe.className = st ? st.team : "";
@@ -1417,7 +1429,7 @@ function renderTop(D){
   $("bNext").innerHTML = act === "resume" ? "Resume" : act === "end" ? "End game <kbd>]</kbd>" : act === "so" ? "Shootout <kbd>]</kbd>" : "End per <kbd>]</kbd>";
   $("bNext").title = act === "resume" ? "Reopen the game" : act === "end" ? "] ends the game" : act === "so" ? "] ends OT and starts the shootout" : "] ends the period";
   $("bEnd").hidden = act === "end" || act === "resume";
-  $("bRun").disabled = !!G.over;
+  $("bRun").disabled = $("bRate").disabled = !!G.over;
   const ns = nowState(D), code = codeFor(ns.us, ns.them, ns.p);
   const optNow = $("strNow");
   if(code){ $("strSel").value = code; optNow.hidden = true; }
@@ -2145,6 +2157,7 @@ $("setBox").addEventListener("input", e => e.target.style.borderColor = "");
 document.querySelectorAll(".top button").forEach(b => b.addEventListener("mousedown", e => e.preventDefault()));
 $("bRun").onclick = toggleClock;
 $("bSet").onclick = openSet;
+$("bRate").onclick = toggleRate;
 $("bNext").onclick = endPeriod;
 $("bEnd").onclick = () => { if(!G.over) confirmEndGame(); };
 $("strSel").onchange = e => { setStrength(e.target.value); e.target.blur(); };
@@ -2290,6 +2303,7 @@ document.addEventListener("keydown", e => {
   if(e.key === "?"){ toggleHelp(true); return; }
   if(e.key === "="){ e.preventDefault(); openSet(); return; }
   if(e.key === "]"){ e.preventDefault(); endPeriod(); return; }
+  if(e.key === "v"){ if(!e.repeat) toggleRate(); return; }
   if(e.key === "e"){ const ns = nowState(derive()), i = ["EV","PP","PK"].indexOf(codeFor(ns.us, ns.them, ns.p)); setStrength(["EV","PP","PK"][(i+1) % 3]); return; }
   if(e.key === " "){ e.preventDefault(); return; }
   if(view !== "track") return;
@@ -2326,6 +2340,7 @@ const HELP = [
   ["Always"],
   ["Tab","Pause / resume the clock (works everywhere, even in the change bar)"],
   ["=","Type the scoreboard time (1240 or 12:40, Enter). Also fixes events since the last reading"],
+  ["v","Clock at 2x, for tagging video played at double speed; again for normal speed"],
   ["]","End the period. Once a team leads after regulation (or in the shootout) it ends the game; tied after P3 it starts OT, and a tied 3v3 OT goes to the shootout. End game ends it at any point, even tied"],
   ["e","Set strength by hand: EV, PP, PK (overrides until the next penalty starts or ends)"],
   ["Cmd+Z","Undo the last shot, change or edit"],
