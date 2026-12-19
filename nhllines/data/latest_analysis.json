@@ -1,67 +1,67 @@
 {
-  "timestamp": "2026-12-18T20:56:20.842555-04:00",
+  "timestamp": "2026-12-19T07:40:05.576166-04:00",
   "stake": 0.5,
   "days_back": 90,
   "min_edge": 0.04,
-  "n_historical_games": 617,
+  "n_historical_games": 624,
   "games_analyzed": [
     {
-      "game": "CAR @ COL",
-      "home": "COL",
-      "away": "CAR",
-      "start_time": "2026-12-19T02:10:00Z",
+      "game": "BOS @ NJD",
+      "home": "NJD",
+      "away": "BOS",
+      "start_time": "2026-12-19T17:00:00Z",
       "model_probs": {
-        "home_win_prob": 0.42628424801206555,
-        "away_win_prob": 0.5737157519879345,
-        "expected_total": 6.21779374452043,
-        "over_prob": 0.4629359462405313,
-        "under_prob": 0.5370640537594686,
-        "home_cover_prob": 0.4182472657129788,
-        "away_cover_prob": 0.5817527342870212,
+        "home_win_prob": 0.5829234299126105,
+        "away_win_prob": 0.4170765700873895,
+        "expected_total": 6.1925556685124645,
+        "over_prob": 0.45627317199081696,
+        "under_prob": 0.543726828009183,
+        "home_cover_prob": 0.5497327522135104,
+        "away_cover_prob": 0.45026724778648963,
         "total_line": 6.5,
-        "spread_line": 1.5,
+        "spread_line": -1.5,
         "n_games": 50,
-        "avg_similarity": 0.7041384331471882,
+        "avg_similarity": 0.6984963102517299,
         "confidence": 0.3,
-        "raw_confidence": 0.30754046264256774,
-        "raw_home_win_prob": 0.37852783320494143,
-        "raw_over_prob": 0.4449284362212952,
+        "raw_confidence": 0.24692659916675344,
+        "raw_home_win_prob": 0.5766569095035805,
+        "raw_over_prob": 0.4326004826117791,
         "goal_distribution": {
-          "1": 0.04,
+          "1": 0.02,
+          "2": 0.04,
           "3": 0.08,
-          "4": 0.16,
-          "5": 0.16,
-          "6": 0.08,
-          "7": 0.24,
-          "8": 0.1,
-          "9": 0.04,
-          "10": 0.02,
-          "11": 0.04,
-          "12": 0.02,
-          "15": 0.02
+          "4": 0.02,
+          "5": 0.28,
+          "6": 0.1,
+          "7": 0.2,
+          "8": 0.08,
+          "9": 0.1,
+          "10": 0.04,
+          "11": 0.02,
+          "12": 0.02
         },
         "ml_data_weight": 0.95
       },
       "market_probs": {
-        "home_win_prob": 0.4649022911058182,
-        "away_win_prob": 0.5350977088941817,
-        "over_prob": 0.4998036361439863,
-        "under_prob": 0.5001963638560136,
-        "spread_home_cover_prob": 0.6709003196241012,
+        "home_win_prob": 0.644729178800233,
+        "away_win_prob": 0.35527082119976705,
+        "over_prob": 0.4891657638136511,
+        "under_prob": 0.5108342361863489,
+        "spread_home_cover_prob": 0.42794036443953615,
         "total_line": 6.5,
-        "spread_line": 1.5,
-        "n_books_ml": 16,
-        "n_books_total": 15,
-        "n_books_spread": 14
+        "spread_line": -1.5,
+        "n_books_ml": 1,
+        "n_books_total": 1,
+        "n_books_spread": 1
       },
       "blended_probs": {
-        "home_win_prob": 0.42509467181879856,
-        "away_win_prob": 0.5749053281812014,
-        "over_prob": 0.47414743245352003,
-        "under_prob": 0.52585256754648,
-        "home_cover_prob": 0.42509467181879856,
-        "away_cover_prob": 0.5749053281812014,
-        "expected_total": 6.21779374452043,
+        "home_win_prob": 0.5983267342127581,
+        "away_win_prob": 0.40167326578724194,
+        "over_prob": 0.4632923541200487,
+        "under_prob": 0.5367076458799513,
+        "home_cover_prob": 0.4338944287288554,
+        "away_cover_prob": 0.40167326578724194,
+        "expected_total": 6.1925556685124645,
         "model_confidence": 0.3,
         "ml_data_weight": 0.95,
         "effective_model_weight": 0.2711226659650572,
@@ -71,25 +71,209 @@
       "n_bets": 0,
       "context_indicators": {
         "fatigue": [],
-        "goalie": [],
+        "goalie": [
+          {
+            "team": "BOS",
+            "type": "cold",
+            "value": 0.855,
+            "severity": "negative"
+          },
+          {
+            "team": "NJD",
+            "type": "advantage",
+            "value": 21.900000000000006,
+            "severity": "positive"
+          }
+        ],
+        "injuries": [],
+        "splits": [
+          {
+            "team": "NJD",
+            "type": "strong_home",
+            "value": 0.8,
+            "severity": "positive"
+          }
+        ],
+        "advanced": []
+      },
+      "goalie_matchup": {
+        "home": {
+          "name": "Connor Hellebuyck",
+          "quality_score": 62.2,
+          "recent_save_pct": 0.927,
+          "recent_gaa": 1.79,
+          "recent_quality_starts": 9
+        },
+        "away": {
+          "name": "Jeremy Swayman",
+          "quality_score": 40.3,
+          "recent_save_pct": 0.855,
+          "recent_gaa": 4.11,
+          "recent_quality_starts": 3
+        }
+      },
+      "team_splits": {
+        "home": {
+          "games": 10,
+          "wins": 8,
+          "losses": 2,
+          "ot_losses": 0,
+          "win_pct": 0.8,
+          "goals_for": 38,
+          "goals_against": 22,
+          "gf_pg": 3.8,
+          "ga_pg": 2.2,
+          "goal_diff": 1.6
+        },
+        "away": {
+          "games": 10,
+          "wins": 5,
+          "losses": 5,
+          "ot_losses": 0,
+          "win_pct": 0.5,
+          "goals_for": 31,
+          "goals_against": 27,
+          "gf_pg": 3.1,
+          "ga_pg": 2.7,
+          "goal_diff": 0.4
+        }
+      },
+      "injuries": {
+        "home": {
+          "impact_score": 0,
+          "key_injuries": [],
+          "total_injuries": 0,
+          "positions_affected": {},
+          "injury_details": []
+        },
+        "away": {
+          "impact_score": 0,
+          "key_injuries": [],
+          "total_injuries": 0,
+          "positions_affected": {},
+          "injury_details": []
+        }
+      },
+      "advanced_stats": {
+        "home": {
+          "xGF_per_60": 0.0,
+          "xGA_per_60": 0.0,
+          "xGF_pct": 93.95331037122081,
+          "corsi_pct": 50.0,
+          "fenwick_pct": 50.0,
+          "shooting_pct": 0.0,
+          "save_pct": 0.9,
+          "pdo": 100.0
+        },
+        "away": {
+          "xGF_per_60": 0.0,
+          "xGA_per_60": 0.0,
+          "xGF_pct": 83.95238095238095,
+          "corsi_pct": 50.0,
+          "fenwick_pct": 50.0,
+          "shooting_pct": 0.0,
+          "save_pct": 0.9,
+          "pdo": 100.0
+        }
+      }
+    },
+    {
+      "game": "CGY @ FLA",
+      "home": "FLA",
+      "away": "CGY",
+      "start_time": "2026-12-19T18:00:00Z",
+      "model_probs": {
+        "home_win_prob": 0.6223028069660177,
+        "away_win_prob": 0.3776971930339823,
+        "expected_total": 6.3943615399421905,
+        "over_prob": 0.5880198379746806,
+        "under_prob": 0.4119801620253194,
+        "home_cover_prob": 0.5588320913127769,
+        "away_cover_prob": 0.4411679086872231,
+        "total_line": 5.5,
+        "spread_line": -1.5,
+        "n_games": 50,
+        "avg_similarity": 0.7409132727433989,
+        "confidence": 0.3,
+        "raw_confidence": 0.3837397529435593,
+        "raw_home_win_prob": 0.5836281934469142,
+        "raw_over_prob": 0.6251177694530472,
+        "goal_distribution": {
+          "1": 0.02,
+          "2": 0.02,
+          "3": 0.1,
+          "4": 0.06,
+          "5": 0.16,
+          "6": 0.14,
+          "7": 0.24,
+          "8": 0.06,
+          "9": 0.1,
+          "10": 0.04,
+          "11": 0.06
+        },
+        "ml_data_weight": 0.95
+      },
+      "market_probs": {
+        "home_win_prob": 0.6750312469954812,
+        "away_win_prob": 0.3249687530045188,
+        "over_prob": 0.551441114716549,
+        "under_prob": 0.448558885283451,
+        "spread_home_cover_prob": 0.4572564612326044,
+        "total_line": 5.5,
+        "spread_line": -1.5,
+        "n_books_ml": 1,
+        "n_books_total": 1,
+        "n_books_spread": 1
+      },
+      "blended_probs": {
+        "home_win_prob": 0.6077833648355405,
+        "away_win_prob": 0.3922166351644595,
+        "over_prob": 0.5430615692668453,
+        "under_prob": 0.45693843073315465,
+        "home_cover_prob": 0.46220253431236047,
+        "away_cover_prob": 0.3922166351644595,
+        "expected_total": 6.3943615399421905,
+        "model_confidence": 0.3,
+        "ml_data_weight": 0.95,
+        "effective_model_weight": 0.2711226659650572,
+        "ml_model_weight": 0.4824663200680437
+      },
+      "n_similar": 50,
+      "n_bets": 0,
+      "context_indicators": {
+        "fatigue": [],
+        "goalie": [
+          {
+            "team": "CGY",
+            "type": "cold",
+            "value": 0.885,
+            "severity": "negative"
+          },
+          {
+            "team": "FLA",
+            "type": "advantage",
+            "value": 19.699999999999996,
+            "severity": "positive"
+          }
+        ],
         "injuries": [],
         "splits": [],
         "advanced": []
       },
       "goalie_matchup": {
         "home": {
-          "name": "Mackenzie Blackwood",
-          "quality_score": 56.9,
-          "recent_save_pct": 0.916,
-          "recent_gaa": 2.2,
-          "recent_quality_starts": 5
+          "name": "Jacob Markstrom",
+          "quality_score": 54.4,
+          "recent_save_pct": 0.9,
+          "recent_gaa": 2.67,
+          "recent_quality_starts": 3
         },
         "away": {
-          "name": "Pyotr Kochetkov",
-          "quality_score": 64.9,
-          "recent_save_pct": 0.895,
-          "recent_gaa": 2.02,
-          "recent_quality_starts": 5
+          "name": "Dustin Wolf",
+          "quality_score": 34.7,
+          "recent_save_pct": 0.885,
+          "recent_gaa": 3.36,
+          "recent_quality_starts": 4
         }
       },
       "team_splits": {
@@ -100,22 +284,22 @@
           "ot_losses": 0,
           "win_pct": 0.7,
           "goals_for": 39,
-          "goals_against": 18,
+          "goals_against": 30,
           "gf_pg": 3.9,
-          "ga_pg": 1.8,
-          "goal_diff": 2.1
+          "ga_pg": 3.0,
+          "goal_diff": 0.9
         },
         "away": {
           "games": 10,
-          "wins": 7,
-          "losses": 2,
-          "ot_losses": 1,
-          "win_pct": 0.7,
-          "goals_for": 40,
-          "goals_against": 20,
-          "gf_pg": 4.0,
-          "ga_pg": 2.0,
-          "goal_diff": 2.0
+          "wins": 4,
+          "losses": 4,
+          "ot_losses": 2,
+          "win_pct": 0.4,
+          "goals_for": 27,
+          "goals_against": 28,
+          "gf_pg": 2.7,
+          "ga_pg": 2.8,
+          "goal_diff": -0.1
         }
       },
       "injuries": {
@@ -138,7 +322,7 @@
         "home": {
           "xGF_per_60": 0.0,
           "xGA_per_60": 0.0,
-          "xGF_pct": 91.69172932330827,
+          "xGF_pct": 93.45709068776628,
           "corsi_pct": 50.0,
           "fenwick_pct": 50.0,
           "shooting_pct": 0.0,
@@ -148,7 +332,7 @@
         "away": {
           "xGF_per_60": 0.0,
           "xGA_per_60": 0.0,
-          "xGF_pct": 95.6599713055954,
+          "xGF_pct": 84.18214499700419,
           "corsi_pct": 50.0,
           "fenwick_pct": 50.0,
           "shooting_pct": 0.0,
@@ -158,62 +342,62 @@
       }
     },
     {
-      "game": "NYI @ VGK",
-      "home": "VGK",
-      "away": "NYI",
-      "start_time": "2026-12-19T03:10:00Z",
+      "game": "UTA @ EDM",
+      "home": "EDM",
+      "away": "UTA",
+      "start_time": "2026-12-19T20:30:00Z",
       "model_probs": {
-        "home_win_prob": 0.5380915900263327,
-        "away_win_prob": 0.46190840997366733,
-        "expected_total": 6.087966320093442,
-        "over_prob": 0.4474655242794489,
-        "under_prob": 0.552534475720551,
-        "home_cover_prob": 0.5132180491759466,
-        "away_cover_prob": 0.4867819508240534,
+        "home_win_prob": 0.4795639720439723,
+        "away_win_prob": 0.5204360279560277,
+        "expected_total": 6.060993024559285,
+        "over_prob": 0.43104663804111776,
+        "under_prob": 0.5689533619588822,
+        "home_cover_prob": 0.4951249567361776,
+        "away_cover_prob": 0.5048750432638224,
         "total_line": 6.5,
         "spread_line": -1.5,
         "n_games": 50,
-        "avg_similarity": 0.7353925193413793,
+        "avg_similarity": 0.7403505410884389,
         "confidence": 0.3,
-        "raw_confidence": 0.3184515574139868,
-        "raw_home_win_prob": 0.5195134740023675,
-        "raw_over_prob": 0.42244467299558497,
+        "raw_confidence": 0.39878902582837195,
+        "raw_home_win_prob": 0.4931290542549928,
+        "raw_over_prob": 0.40281628627355986,
         "goal_distribution": {
-          "1": 0.02,
-          "2": 0.02,
-          "3": 0.16,
-          "4": 0.08,
-          "5": 0.14,
-          "6": 0.12,
-          "7": 0.16,
-          "8": 0.12,
-          "9": 0.12,
-          "10": 0.02,
-          "11": 0.02,
+          "1": 0.04,
+          "2": 0.04,
+          "3": 0.1,
+          "4": 0.02,
+          "5": 0.22,
+          "6": 0.18,
+          "7": 0.2,
+          "8": 0.04,
+          "9": 0.04,
+          "10": 0.04,
+          "11": 0.06,
           "12": 0.02
         },
         "ml_data_weight": 0.95
       },
       "market_probs": {
-        "home_win_prob": 0.6100701145940927,
-        "away_win_prob": 0.38992988540590734,
-        "over_prob": 0.48979057591941183,
-        "under_prob": 0.5102094240805881,
-        "spread_home_cover_prob": 0.38828664120353246,
+        "home_win_prob": 0.5217391304347826,
+        "away_win_prob": 0.4782608695652174,
+        "over_prob": 0.4675324675324675,
+        "under_prob": 0.5324675324675325,
+        "spread_home_cover_prob": 0.3194444444444444,
         "total_line": 6.5,
         "spread_line": -1.5,
-        "n_books_ml": 16,
-        "n_books_total": 15,
-        "n_books_spread": 14
+        "n_books_ml": 1,
+        "n_books_total": 1,
+        "n_books_spread": 1
       },
       "blended_probs": {
-        "home_win_prob": 0.5615908343496241,
-        "away_win_prob": 0.4384091656503759,
-        "over_prob": 0.4610980447354765,
-        "under_prob": 0.5389019552645236,
-        "home_cover_prob": 0.3931890224985012,
-        "away_cover_prob": 0.4384091656503759,
-        "expected_total": 6.087966320093442,
+        "home_win_prob": 0.4868965881626874,
+        "away_win_prob": 0.5131034118373126,
+        "over_prob": 0.4376226036905546,
+        "under_prob": 0.5623773963094454,
+        "home_cover_prob": 0.32743811806753736,
+        "away_cover_prob": 0.5131034118373126,
+        "expected_total": 6.060993024559285,
         "model_confidence": 0.3,
         "ml_data_weight": 0.95,
         "effective_model_weight": 0.2711226659650572,
@@ -225,15 +409,9 @@
         "fatigue": [],
         "goalie": [
           {
-            "team": "VGK",
-            "type": "cold",
-            "value": 0.879,
-            "severity": "negative"
-          },
-          {
-            "team": "NYI",
+            "team": "UTA",
             "type": "advantage",
-            "value": 22.799999999999997,
+            "value": 10.299999999999997,
             "severity": "positive"
           }
         ],
@@ -243,206 +421,43 @@
       },
       "goalie_matchup": {
         "home": {
-          "name": "Carter Hart",
-          "quality_score": 40.0,
-          "recent_save_pct": 0.879,
-          "recent_gaa": 2.95,
-          "recent_quality_starts": 4
-        },
-        "away": {
-          "name": "Ilya Sorokin",
-          "quality_score": 62.8,
-          "recent_save_pct": 0.914,
-          "recent_gaa": 2.45,
-          "recent_quality_starts": 7
-        }
-      },
-      "team_splits": {
-        "home": {
-          "games": 10,
-          "wins": 4,
-          "losses": 3,
-          "ot_losses": 3,
-          "win_pct": 0.4,
-          "goals_for": 36,
-          "goals_against": 34,
-          "gf_pg": 3.6,
-          "ga_pg": 3.4,
-          "goal_diff": 0.2
-        },
-        "away": {
-          "games": 10,
-          "wins": 6,
-          "losses": 3,
-          "ot_losses": 1,
-          "win_pct": 0.6,
-          "goals_for": 32,
-          "goals_against": 26,
-          "gf_pg": 3.2,
-          "ga_pg": 2.6,
-          "goal_diff": 0.6
-        }
-      },
-      "injuries": {
-        "home": {
-          "impact_score": 0,
-          "key_injuries": [],
-          "total_injuries": 0,
-          "positions_affected": {},
-          "injury_details": []
-        },
-        "away": {
-          "impact_score": 0,
-          "key_injuries": [],
-          "total_injuries": 0,
-          "positions_affected": {},
-          "injury_details": []
-        }
-      },
-      "advanced_stats": {
-        "home": {
-          "xGF_per_60": 0.0,
-          "xGA_per_60": 0.0,
-          "xGF_pct": 85.8740811760946,
-          "corsi_pct": 50.0,
-          "fenwick_pct": 50.0,
-          "shooting_pct": 0.0,
-          "save_pct": 0.9,
-          "pdo": 100.0
-        },
-        "away": {
-          "xGF_per_60": 0.0,
-          "xGA_per_60": 0.0,
-          "xGF_pct": 85.82589285714285,
-          "corsi_pct": 50.0,
-          "fenwick_pct": 50.0,
-          "shooting_pct": 0.0,
-          "save_pct": 0.9,
-          "pdo": 100.0
-        }
-      }
-    },
-    {
-      "game": "DET @ PHI",
-      "home": "PHI",
-      "away": "DET",
-      "start_time": "2026-12-19T00:10:00Z",
-      "model_probs": {
-        "home_win_prob": 0.44480779566398737,
-        "away_win_prob": 0.5551922043360127,
-        "expected_total": 6.006072683497421,
-        "over_prob": 0.49337227501688313,
-        "under_prob": 0.5066277249831168,
-        "home_cover_prob": 0.48779074313470827,
-        "away_cover_prob": 0.5122092568652917,
-        "total_line": 6.0,
-        "spread_line": -1.5,
-        "n_games": 50,
-        "avg_similarity": 0.745283060765971,
-        "confidence": 0.3,
-        "raw_confidence": 0.33689170325199924,
-        "raw_home_win_prob": 0.4821699339360977,
-        "raw_over_prob": 0.4903210510184048,
-        "goal_distribution": {
-          "1": 0.02,
-          "2": 0.04,
-          "3": 0.1,
-          "4": 0.1,
-          "5": 0.16,
-          "6": 0.1,
-          "7": 0.24,
-          "8": 0.1,
-          "9": 0.1,
-          "11": 0.04
-        },
-        "ml_data_weight": 0.95
-      },
-      "market_probs": {
-        "home_win_prob": 0.574474328099679,
-        "away_win_prob": 0.425525671900321,
-        "over_prob": 0.5280956656381101,
-        "under_prob": 0.47190433436188994,
-        "spread_home_cover_prob": 0.3600873230606404,
-        "total_line": 5.5,
-        "spread_line": -1.5,
-        "n_books_ml": 16,
-        "n_books_total": 15,
-        "n_books_spread": 15
-      },
-      "blended_probs": {
-        "home_win_prob": 0.4957977835784802,
-        "away_win_prob": 0.5042022164215199,
-        "over_prob": 0.5015213598905988,
-        "under_prob": 0.49847864010940124,
-        "home_cover_prob": 0.3629516909033625,
-        "away_cover_prob": 0.5042022164215199,
-        "expected_total": 6.006072683497421,
-        "model_confidence": 0.3,
-        "ml_data_weight": 0.95,
-        "effective_model_weight": 0.2711226659650572,
-        "ml_model_weight": 0.4824663200680437
-      },
-      "n_similar": 50,
-      "n_bets": 1,
-      "context_indicators": {
-        "fatigue": [],
-        "goalie": [
-          {
-            "team": "PHI",
-            "type": "cold",
-            "value": 0.885,
-            "severity": "negative"
-          },
-          {
-            "team": "PHI",
-            "type": "advantage",
-            "value": 15.2,
-            "severity": "positive"
-          }
-        ],
-        "injuries": [],
-        "splits": [],
-        "advanced": []
-      },
-      "goalie_matchup": {
-        "home": {
-          "name": "Joseph Woll",
-          "quality_score": 46.0,
-          "recent_save_pct": 0.885,
-          "recent_gaa": 3.01,
-          "recent_quality_starts": 5
-        },
-        "away": {
-          "name": "Samuel Montembeault",
-          "quality_score": 30.8,
+          "name": "Frederik Andersen",
+          "quality_score": 33.7,
           "recent_save_pct": 0.9,
           "recent_gaa": 3.0,
           "recent_quality_starts": 0
+        },
+        "away": {
+          "name": "Karel Vejmelka",
+          "quality_score": 44.0,
+          "recent_save_pct": 0.91,
+          "recent_gaa": 2.36,
+          "recent_quality_starts": 5
         }
       },
       "team_splits": {
         "home": {
           "games": 10,
-          "wins": 6,
-          "losses": 4,
-          "ot_losses": 0,
-          "win_pct": 0.6,
-          "goals_for": 34,
-          "goals_against": 27,
-          "gf_pg": 3.4,
-          "ga_pg": 2.7,
-          "goal_diff": 0.7
+          "wins": 7,
+          "losses": 2,
+          "ot_losses": 1,
+          "win_pct": 0.7,
+          "goals_for": 35,
+          "goals_against": 24,
+          "gf_pg": 3.5,
+          "ga_pg": 2.4,
+          "goal_diff": 1.1
         },
         "away": {
           "games": 10,
           "wins": 4,
-          "losses": 5,
-          "ot_losses": 1,
+          "losses": 6,
+          "ot_losses": 0,
           "win_pct": 0.4,
-          "goals_for": 25,
-          "goals_against": 33,
-          "gf_pg": 2.5,
-          "ga_pg": 3.3,
+          "goals_for": 33,
+          "goals_against": 41,
+          "gf_pg": 3.3,
+          "ga_pg": 4.1,
           "goal_diff": -0.8
         }
       },
@@ -466,7 +481,7 @@
         "home": {
           "xGF_per_60": 0.0,
           "xGA_per_60": 0.0,
-          "xGF_pct": 86.85606060606061,
+          "xGF_pct": 93.58270418668496,
           "corsi_pct": 50.0,
           "fenwick_pct": 50.0,
           "shooting_pct": 0.0,
@@ -476,72 +491,69 @@
         "away": {
           "xGF_per_60": 0.0,
           "xGA_per_60": 0.0,
-          "xGF_pct": 91.34162023146163,
+          "xGF_pct": 94.48352462051093,
           "corsi_pct": 50.0,
           "fenwick_pct": 50.0,
           "shooting_pct": 0.0,
           "save_pct": 0.9,
           "pdo": 100.0
         }
-      },
-      "started": true
+      }
     },
     {
-      "game": "NSH @ NYR",
-      "home": "NYR",
-      "away": "NSH",
-      "start_time": "2026-12-19T00:10:00Z",
+      "game": "TBL @ TOR",
+      "home": "TOR",
+      "away": "TBL",
+      "start_time": "2026-12-20T00:00:00Z",
       "model_probs": {
-        "home_win_prob": 0.5496203180955023,
-        "away_win_prob": 0.45037968190449773,
-        "expected_total": 6.064625261470033,
-        "over_prob": 0.4380687351780546,
-        "under_prob": 0.5619312648219454,
-        "home_cover_prob": 0.5142694869710901,
-        "away_cover_prob": 0.4857305130289099,
+        "home_win_prob": 0.3722782859031775,
+        "away_win_prob": 0.6277217140968225,
+        "expected_total": 6.25608293973401,
+        "over_prob": 0.4730909807042615,
+        "under_prob": 0.5269090192957385,
+        "home_cover_prob": 0.4984278987142874,
+        "away_cover_prob": 0.5015721012857126,
         "total_line": 6.5,
         "spread_line": 1.5,
         "n_games": 50,
-        "avg_similarity": 0.7440252926115469,
+        "avg_similarity": 0.7334165616642672,
         "confidence": 0.3,
-        "raw_confidence": 0.33317177163530365,
-        "raw_home_win_prob": 0.5208841511258399,
-        "raw_over_prob": 0.40936030870792345,
+        "raw_confidence": 0.3095754508503314,
+        "raw_home_win_prob": 0.4976669176721662,
+        "raw_over_prob": 0.46006557723170616,
         "goal_distribution": {
-          "1": 0.02,
           "2": 0.02,
           "3": 0.12,
-          "4": 0.1,
-          "5": 0.22,
-          "6": 0.1,
-          "7": 0.16,
+          "4": 0.08,
+          "5": 0.2,
+          "6": 0.06,
+          "7": 0.28,
           "8": 0.1,
-          "9": 0.08,
-          "11": 0.06,
-          "12": 0.02
+          "9": 0.06,
+          "11": 0.08
         },
         "ml_data_weight": 0.95
       },
       "market_probs": {
-        "home_win_prob": 0.4740323957057271,
-        "away_win_prob": 0.5259676042942728,
-        "over_prob": 0.47929912212758735,
-        "under_prob": 0.5207008778724127,
-        "spread_home_cover_prob": 0.6804012454158768,
+        "home_win_prob": 0.448558885283451,
+        "away_win_prob": 0.551441114716549,
+        "over_prob": 0.4572564612326044,
+        "under_prob": 0.5427435387673956,
+        "spread_home_cover_prob": 0.6574752261956054,
         "total_line": 6.5,
         "spread_line": 1.5,
-        "n_books_ml": 15,
-        "n_books_total": 14,
-        "n_books_spread": 14
+        "n_books_ml": 1,
+        "n_books_total": 1,
+        "n_books_spread": 1
       },
       "blended_probs": {
-        "home_win_prob": 0.494602135423283,
-        "away_win_prob": 0.505397864576717,
-        "over_prob": 0.44952248509871695,
-        "under_prob": 0.550477514901283,
-        "home_cover_prob": 0.494602135423283,
-        "away_cover_prob": 0.505397864576717,
-        "expected_total": 6.064625261470033,
+        "home_win_prob": 0.38944132937973275,
+        "away_win_prob": 0.6105586706202673,
+        "over_prob": 0.4420613448613424,
+        "under_prob": 0.5579386551386576,
+        "home_cover_prob": 0.38944132937973275,
+        "away_cover_prob": 0.6105586706202673,
+        "expected_total": 6.25608293973401,
         "model_confidence": 0.3,
         "ml_data_weight": 0.95,
         "effective_model_weight": 0.2711226659650572,
@@ -553,184 +565,23 @@
         "fatigue": [],
         "goalie": [
           {
-            "team": "NSH",
+            "team": "TOR",
             "type": "cold",
-            "value": 0.885,
-            "severity": "negative"
-          }
-        ],
-        "injuries": [],
-        "splits": [],
-        "advanced": []
-      },
-      "goalie_matchup": {
-        "home": {
-          "name": "Dylan Garand",
-          "quality_score": 52.4,
-          "recent_save_pct": 0.896,
-          "recent_gaa": 2.82,
-          "recent_quality_starts": 3
-        },
-        "away": {
-          "name": "Juuse Saros",
-          "quality_score": 55.0,
-          "recent_save_pct": 0.885,
-          "recent_gaa": 3.05,
-          "recent_quality_starts": 6
-        }
-      },
-      "team_splits": {
-        "home": {
-          "games": 10,
-          "wins": 6,
-          "losses": 3,
-          "ot_losses": 1,
-          "win_pct": 0.6,
-          "goals_for": 29,
-          "goals_against": 31,
-          "gf_pg": 2.9,
-          "ga_pg": 3.1,
-          "goal_diff": -0.2
-        },
-        "away": {
-          "games": 10,
-          "wins": 6,
-          "losses": 2,
-          "ot_losses": 2,
-          "win_pct": 0.6,
-          "goals_for": 35,
-          "goals_against": 32,
-          "gf_pg": 3.5,
-          "ga_pg": 3.2,
-          "goal_diff": 0.3
-        }
-      },
-      "injuries": {
-        "home": {
-          "impact_score": 0,
-          "key_injuries": [],
-          "total_injuries": 0,
-          "positions_affected": {},
-          "injury_details": []
-        },
-        "away": {
-          "impact_score": 0,
-          "key_injuries": [],
-          "total_injuries": 0,
-          "positions_affected": {},
-          "injury_details": []
-        }
-      },
-      "advanced_stats": {
-        "home": {
-          "xGF_per_60": 0.0,
-          "xGA_per_60": 0.0,
-          "xGF_pct": 87.11878009630819,
-          "corsi_pct": 50.0,
-          "fenwick_pct": 50.0,
-          "shooting_pct": 0.0,
-          "save_pct": 0.9,
-          "pdo": 100.0
-        },
-        "away": {
-          "xGF_per_60": 0.0,
-          "xGA_per_60": 0.0,
-          "xGF_pct": 87.56388415672913,
-          "corsi_pct": 50.0,
-          "fenwick_pct": 50.0,
-          "shooting_pct": 0.0,
-          "save_pct": 0.9,
-          "pdo": 100.0
-        }
-      },
-      "started": true
-    },
-    {
-      "game": "SEA @ PIT",
-      "home": "PIT",
-      "away": "SEA",
-      "start_time": "2026-12-19T00:10:00Z",
-      "model_probs": {
-        "home_win_prob": 0.49708096891212594,
-        "away_win_prob": 0.5029190310878741,
-        "expected_total": 6.666014503311955,
-        "over_prob": 0.5079313467971315,
-        "under_prob": 0.4920686532028685,
-        "home_cover_prob": 0.5320004769720433,
-        "away_cover_prob": 0.46799952302795667,
-        "total_line": 6.5,
-        "spread_line": -1.5,
-        "n_games": 50,
-        "avg_similarity": 0.7443552194417369,
-        "confidence": 0.3,
-        "raw_confidence": 0.3605158896386684,
-        "raw_home_win_prob": 0.5460964909095499,
-        "raw_over_prob": 0.5114250564406857,
-        "goal_distribution": {
-          "1": 0.02,
-          "2": 0.02,
-          "3": 0.1,
-          "4": 0.06,
-          "5": 0.14,
-          "6": 0.12,
-          "7": 0.24,
-          "8": 0.08,
-          "9": 0.06,
-          "10": 0.04,
-          "11": 0.06,
-          "12": 0.04,
-          "13": 0.02
-        },
-        "ml_data_weight": 0.95
-      },
-      "market_probs": {
-        "home_win_prob": 0.6331444122779621,
-        "away_win_prob": 0.36685558772203797,
-        "over_prob": 0.5333095360489798,
-        "under_prob": 0.4666904639510202,
-        "spread_home_cover_prob": 0.42578968126603367,
-        "total_line": 6.5,
-        "spread_line": -1.5,
-        "n_books_ml": 15,
-        "n_books_total": 14,
-        "n_books_spread": 14
-      },
-      "blended_probs": {
-        "home_win_prob": 0.5511969337341528,
-        "away_win_prob": 0.4488030662658472,
-        "over_prob": 0.50807452492767,
-        "under_prob": 0.49192547507233,
-        "home_cover_prob": 0.42773524923647893,
-        "away_cover_prob": 0.4488030662658472,
-        "expected_total": 6.666014503311955,
-        "model_confidence": 0.3,
-        "ml_data_weight": 0.95,
-        "effective_model_weight": 0.2711226659650572,
-        "ml_model_weight": 0.4824663200680437
-      },
-      "n_similar": 50,
-      "n_bets": 0,
-      "context_indicators": {
-        "fatigue": [],
-        "goalie": [
-          {
-            "team": "PIT",
-            "type": "cold",
-            "value": 0.872,
+            "value": 0.866,
             "severity": "negative"
           },
           {
-            "team": "SEA",
-            "type": "cold",
-            "value": 0.856,
-            "severity": "negative"
+            "team": "TBL",
+            "type": "advantage",
+            "value": 15.899999999999999,
+            "severity": "positive"
           }
         ],
         "injuries": [],
         "splits": [
           {
-            "team": "SEA",
-            "type": "weak_road",
+            "team": "TOR",
+            "type": "weak_home",
             "value": 0.2,
             "severity": "negative"
           }
@@ -739,44 +590,44 @@
       },
       "goalie_matchup": {
         "home": {
-          "name": "Arturs Silovs",
-          "quality_score": 36.7,
-          "recent_save_pct": 0.872,
-          "recent_gaa": 3.29,
+          "name": "Sergei Bobrovsky",
+          "quality_score": 34.5,
+          "recent_save_pct": 0.866,
+          "recent_gaa": 3.84,
           "recent_quality_starts": 4
         },
         "away": {
-          "name": "Joey Daccord",
-          "quality_score": 29.0,
-          "recent_save_pct": 0.856,
-          "recent_gaa": 4.26,
-          "recent_quality_starts": 4
+          "name": "Andrei Vasilevskiy",
+          "quality_score": 50.4,
+          "recent_save_pct": 0.911,
+          "recent_gaa": 2.01,
+          "recent_quality_starts": 7
         }
       },
       "team_splits": {
         "home": {
           "games": 10,
-          "wins": 4,
-          "losses": 6,
-          "ot_losses": 0,
-          "win_pct": 0.4,
-          "goals_for": 32,
-          "goals_against": 39,
-          "gf_pg": 3.2,
-          "ga_pg": 3.9,
-          "goal_diff": -0.7
+          "wins": 2,
+          "losses": 5,
+          "ot_losses": 3,
+          "win_pct": 0.2,
+          "goals_for": 22,
+          "goals_against": 35,
+          "gf_pg": 2.2,
+          "ga_pg": 3.5,
+          "goal_diff": -1.3
         },
         "away": {
           "games": 10,
-          "wins": 2,
-          "losses": 4,
-          "ot_losses": 4,
-          "win_pct": 0.2,
+          "wins": 6,
+          "losses": 2,
+          "ot_losses": 2,
+          "win_pct": 0.6,
           "goals_for": 35,
-          "goals_against": 47,
+          "goals_against": 30,
           "gf_pg": 3.5,
-          "ga_pg": 4.7,
-          "goal_diff": -1.2
+          "ga_pg": 3.0,
+          "goal_diff": 0.5
         }
       },
       "injuries": {
@@ -799,7 +650,7 @@
         "home": {
           "xGF_per_60": 0.0,
           "xGA_per_60": 0.0,
-          "xGF_pct": 87.72861356932154,
+          "xGF_pct": 85.24738992283251,
           "corsi_pct": 50.0,
           "fenwick_pct": 50.0,
           "shooting_pct": 0.0,
@@ -809,73 +660,72 @@
         "away": {
           "xGF_per_60": 0.0,
           "xGA_per_60": 0.0,
-          "xGF_pct": 85.93380614657211,
+          "xGF_pct": 90.67618647627049,
           "corsi_pct": 50.0,
           "fenwick_pct": 50.0,
           "shooting_pct": 0.0,
           "save_pct": 0.9,
           "pdo": 100.0
         }
-      },
-      "started": true
+      }
     },
     {
-      "game": "MTL @ BUF",
-      "home": "BUF",
-      "away": "MTL",
-      "start_time": "2026-12-19T00:40:00Z",
+      "game": "STL @ WSH",
+      "home": "WSH",
+      "away": "STL",
+      "start_time": "2026-12-20T00:00:00Z",
       "model_probs": {
-        "home_win_prob": 0.3828460116249325,
-        "away_win_prob": 0.6171539883750675,
-        "expected_total": 6.111769219246295,
-        "over_prob": 0.4456560555217702,
-        "under_prob": 0.5543439444782299,
-        "home_cover_prob": 0.5585414236732378,
-        "away_cover_prob": 0.4414585763267622,
+        "home_win_prob": 0.5681617325671013,
+        "away_win_prob": 0.43183826743289866,
+        "expected_total": 6.2612200609672835,
+        "over_prob": 0.45611510100738667,
+        "under_prob": 0.5438848989926133,
+        "home_cover_prob": 0.5530137066592361,
+        "away_cover_prob": 0.4469862933407639,
         "total_line": 6.5,
-        "spread_line": 1.5,
+        "spread_line": -1.5,
         "n_games": 50,
-        "avg_similarity": 0.7440208190458865,
+        "avg_similarity": 0.7471581298434262,
         "confidence": 0.3,
-        "raw_confidence": 0.4597921693810574,
-        "raw_home_win_prob": 0.5797657422052682,
-        "raw_over_prob": 0.4259535420617121,
+        "raw_confidence": 0.38610889026135875,
+        "raw_home_win_prob": 0.5752561453644252,
+        "raw_over_prob": 0.43770274621392014,
         "goal_distribution": {
-          "1": 0.02,
-          "2": 0.04,
-          "3": 0.12,
-          "4": 0.1,
-          "5": 0.12,
+          "1": 0.04,
+          "2": 0.02,
+          "3": 0.1,
+          "4": 0.06,
+          "5": 0.2,
           "6": 0.14,
           "7": 0.18,
-          "8": 0.12,
-          "9": 0.08,
-          "10": 0.02,
-          "11": 0.04,
+          "8": 0.04,
+          "9": 0.1,
+          "10": 0.04,
+          "11": 0.06,
           "12": 0.02
         },
         "ml_data_weight": 0.95
       },
       "market_probs": {
-        "home_win_prob": 0.4745332414210491,
-        "away_win_prob": 0.525466758578951,
-        "over_prob": 0.5033040772151794,
-        "under_prob": 0.49669592278482055,
-        "spread_home_cover_prob": 0.6770860790942372,
+        "home_win_prob": 0.6092362344582594,
+        "away_win_prob": 0.39076376554174075,
+        "over_prob": 0.5043297540699688,
+        "under_prob": 0.4956702459300312,
+        "spread_home_cover_prob": 0.39076376554174075,
         "total_line": 6.5,
-        "spread_line": 1.5,
-        "n_books_ml": 15,
-        "n_books_total": 14,
-        "n_books_spread": 14
+        "spread_line": -1.5,
+        "n_books_ml": 1,
+        "n_books_total": 1,
+        "n_books_spread": 1
       },
       "blended_probs": {
-        "home_win_prob": 0.4085943904135669,
-        "away_win_prob": 0.5914056095864331,
-        "over_prob": 0.47172485583120566,
-        "under_prob": 0.5282751441687943,
-        "home_cover_prob": 0.4085943904135669,
-        "away_cover_prob": 0.5914056095864331,
-        "expected_total": 6.111769219246295,
+        "home_win_prob": 0.580241739962401,
+        "away_win_prob": 0.419758260037599,
+        "over_prob": 0.4757934970249466,
+        "under_prob": 0.5242065029750533,
+        "home_cover_prob": 0.4041093396996265,
+        "away_cover_prob": 0.419758260037599,
+        "expected_total": 6.2612200609672835,
         "model_confidence": 0.3,
         "ml_data_weight": 0.95,
         "effective_model_weight": 0.2711226659650572,
@@ -887,15 +737,9 @@
         "fatigue": [],
         "goalie": [
           {
-            "team": "MTL",
-            "type": "cold",
-            "value": 0.885,
-            "severity": "negative"
-          },
-          {
-            "team": "MTL",
+            "team": "STL",
             "type": "advantage",
-            "value": 14.899999999999999,
+            "value": 18.6,
             "severity": "positive"
           }
         ],
@@ -905,44 +749,44 @@
       },
       "goalie_matchup": {
         "home": {
-          "name": "Ukko-Pekka Luukkonen",
-          "quality_score": 41.1,
-          "recent_save_pct": 0.899,
-          "recent_gaa": 2.85,
-          "recent_quality_starts": 7
+          "name": "Logan Thompson",
+          "quality_score": 44.6,
+          "recent_save_pct": 0.909,
+          "recent_gaa": 2.12,
+          "recent_quality_starts": 4
         },
         "away": {
-          "name": "Jacob Fowler",
-          "quality_score": 56.0,
-          "recent_save_pct": 0.885,
-          "recent_gaa": 3.02,
-          "recent_quality_starts": 4
+          "name": "Joel Hofer",
+          "quality_score": 63.2,
+          "recent_save_pct": 0.91,
+          "recent_gaa": 2.69,
+          "recent_quality_starts": 6
         }
       },
       "team_splits": {
         "home": {
           "games": 10,
           "wins": 4,
-          "losses": 6,
-          "ot_losses": 0,
+          "losses": 5,
+          "ot_losses": 1,
           "win_pct": 0.4,
-          "goals_for": 27,
-          "goals_against": 34,
-          "gf_pg": 2.7,
-          "ga_pg": 3.4,
-          "goal_diff": -0.7
+          "goals_for": 35,
+          "goals_against": 39,
+          "gf_pg": 3.5,
+          "ga_pg": 3.9,
+          "goal_diff": -0.4
         },
         "away": {
           "games": 10,
-          "wins": 6,
-          "losses": 4,
-          "ot_losses": 0,
-          "win_pct": 0.6,
-          "goals_for": 27,
-          "goals_against": 27,
-          "gf_pg": 2.7,
-          "ga_pg": 2.7,
-          "goal_diff": 0.0
+          "wins": 4,
+          "losses": 5,
+          "ot_losses": 1,
+          "win_pct": 0.4,
+          "goals_for": 29,
+          "goals_against": 34,
+          "gf_pg": 2.9,
+          "ga_pg": 3.4,
+          "goal_diff": -0.5
         }
       },
       "injuries": {
@@ -965,7 +809,7 @@
         "home": {
           "xGF_per_60": 0.0,
           "xGA_per_60": 0.0,
-          "xGF_pct": 87.66538625693555,
+          "xGF_pct": 90.48684946838277,
           "corsi_pct": 50.0,
           "fenwick_pct": 50.0,
           "shooting_pct": 0.0,
@@ -975,73 +819,70 @@
         "away": {
           "xGF_per_60": 0.0,
           "xGA_per_60": 0.0,
-          "xGF_pct": 89.13840513290559,
+          "xGF_pct": 91.85225420966866,
           "corsi_pct": 50.0,
           "fenwick_pct": 50.0,
           "shooting_pct": 0.0,
           "save_pct": 0.9,
           "pdo": 100.0
         }
-      },
-      "started": true
+      }
     },
     {
-      "game": "ANA @ MIN",
-      "home": "MIN",
-      "away": "ANA",
-      "start_time": "2026-12-19T01:10:00Z",
+      "game": "LAK @ CBJ",
+      "home": "CBJ",
+      "away": "LAK",
+      "start_time": "2026-12-20T00:00:00Z",
       "model_probs": {
-        "home_win_prob": 0.6261583810778548,
-        "away_win_prob": 0.3738416189221452,
-        "expected_total": 6.55606864311426,
-        "over_prob": 0.49918762967304153,
-        "under_prob": 0.5008123703269585,
-        "home_cover_prob": 0.5301721853793631,
-        "away_cover_prob": 0.46982781462063694,
-        "total_line": 6.5,
+        "home_win_prob": 0.5093797632792011,
+        "away_win_prob": 0.4906202367207989,
+        "expected_total": 6.203212758936037,
+        "over_prob": 0.5539078455034026,
+        "under_prob": 0.44609215449659745,
+        "home_cover_prob": 0.47466109260539535,
+        "away_cover_prob": 0.5253389073946046,
+        "total_line": 5.5,
         "spread_line": -1.5,
         "n_games": 50,
-        "avg_similarity": 0.7446498569145241,
+        "avg_similarity": 0.7557850146572127,
         "confidence": 0.3,
-        "raw_confidence": 0.3608827880798388,
-        "raw_home_win_prob": 0.5434536617140179,
-        "raw_over_prob": 0.4988300328620444,
+        "raw_confidence": 0.36007510886777583,
+        "raw_home_win_prob": 0.4634901865845746,
+        "raw_over_prob": 0.5776736482874509,
         "goal_distribution": {
-          "1": 0.02,
           "2": 0.02,
-          "3": 0.06,
-          "4": 0.06,
-          "5": 0.16,
+          "3": 0.08,
+          "4": 0.1,
+          "5": 0.24,
           "6": 0.14,
-          "7": 0.26,
+          "7": 0.2,
           "8": 0.08,
-          "9": 0.1,
-          "10": 0.04,
-          "11": 0.02,
-          "12": 0.04
+          "9": 0.06,
+          "11": 0.06,
+          "13": 0.02
         },
         "ml_data_weight": 0.95
       },
       "market_probs": {
-        "home_win_prob": 0.6249510539098648,
-        "away_win_prob": 0.37504894609013506,
-        "over_prob": 0.5078356894150893,
-        "under_prob": 0.4921643105849107,
-        "spread_home_cover_prob": 0.41560283700312073,
-        "total_line": 6.5,
+        "home_win_prob": 0.5108342361863488,
+        "away_win_prob": 0.4891657638136511,
+        "over_prob": 0.5324675324675325,
+        "under_prob": 0.46753246753246747,
+        "spread_home_cover_prob": 0.2949668357393679,
+        "total_line": 5.5,
         "spread_line": -1.5,
-        "n_books_ml": 15,
-        "n_books_total": 14,
-        "n_books_spread": 14
+        "n_books_ml": 1,
+        "n_books_total": 1,
+        "n_books_spread": 1
       },
       "blended_probs": {
-        "home_win_prob": 0.6012234634960842,
-        "away_win_prob": 0.39877653650391576,
-        "over_prob": 0.4903644853237054,
-        "under_prob": 0.5096355146762945,
-        "home_cover_prob": 0.4190850091654964,
-        "away_cover_prob": 0.39877653650391576,
-        "expected_total": 6.55606864311426,
+        "home_win_prob": 0.4942904278052564,
+        "away_win_prob": 0.5057095721947436,
+        "over_prob": 0.5180989872317766,
+        "under_prob": 0.4819010127682234,
+        "home_cover_prob": 0.3025136130948982,
+        "away_cover_prob": 0.5057095721947436,
+        "expected_total": 6.203212758936037,
         "model_confidence": 0.3,
         "ml_data_weight": 0.95,
         "effective_model_weight": 0.2711226659650572,
@@ -1053,22 +894,186 @@
         "fatigue": [],
         "goalie": [
           {
+            "team": "CBJ",
+            "type": "cold",
+            "value": 0.888,
+            "severity": "negative"
+          }
+        ],
+        "injuries": [],
+        "splits": [],
+        "advanced": []
+      },
+      "goalie_matchup": {
+        "home": {
+          "name": "Cam Talbot",
+          "quality_score": 49.4,
+          "recent_save_pct": 0.888,
+          "recent_gaa": 2.98,
+          "recent_quality_starts": 3
+        },
+        "away": {
+          "name": "Darcy Kuemper",
+          "quality_score": 41.9,
+          "recent_save_pct": 0.904,
+          "recent_gaa": 2.73,
+          "recent_quality_starts": 2
+        }
+      },
+      "team_splits": {
+        "home": {
+          "games": 10,
+          "wins": 3,
+          "losses": 6,
+          "ot_losses": 1,
+          "win_pct": 0.3,
+          "goals_for": 24,
+          "goals_against": 37,
+          "gf_pg": 2.4,
+          "ga_pg": 3.7,
+          "goal_diff": -1.3
+        },
+        "away": {
+          "games": 10,
+          "wins": 6,
+          "losses": 4,
+          "ot_losses": 0,
+          "win_pct": 0.6,
+          "goals_for": 28,
+          "goals_against": 26,
+          "gf_pg": 2.8,
+          "ga_pg": 2.6,
+          "goal_diff": 0.2
+        }
+      },
+      "injuries": {
+        "home": {
+          "impact_score": 0,
+          "key_injuries": [],
+          "total_injuries": 0,
+          "positions_affected": {},
+          "injury_details": []
+        },
+        "away": {
+          "impact_score": 0,
+          "key_injuries": [],
+          "total_injuries": 0,
+          "positions_affected": {},
+          "injury_details": []
+        }
+      },
+      "advanced_stats": {
+        "home": {
+          "xGF_per_60": 0.0,
+          "xGA_per_60": 0.0,
+          "xGF_pct": 91.37709137709138,
+          "corsi_pct": 50.0,
+          "fenwick_pct": 50.0,
+          "shooting_pct": 0.0,
+          "save_pct": 0.9,
+          "pdo": 100.0
+        },
+        "away": {
+          "xGF_per_60": 0.0,
+          "xGA_per_60": 0.0,
+          "xGF_pct": 93.05753685211602,
+          "corsi_pct": 50.0,
+          "fenwick_pct": 50.0,
+          "shooting_pct": 0.0,
+          "save_pct": 0.9,
+          "pdo": 100.0
+        }
+      }
+    },
+    {
+      "game": "MTL @ MIN",
+      "home": "MIN",
+      "away": "MTL",
+      "start_time": "2026-12-20T00:00:00Z",
+      "model_probs": {
+        "home_win_prob": 0.5370925652146905,
+        "away_win_prob": 0.4629074347853095,
+        "expected_total": 6.268947686315024,
+        "over_prob": 0.5713335851397123,
+        "under_prob": 0.42866641486028767,
+        "home_cover_prob": 0.527222280345965,
+        "away_cover_prob": 0.47277771965403503,
+        "total_line": 5.5,
+        "spread_line": -1.5,
+        "n_games": 50,
+        "avg_similarity": 0.7369367695813653,
+        "confidence": 0.3,
+        "raw_confidence": 0.37622543352243476,
+        "raw_home_win_prob": 0.538861759064351,
+        "raw_over_prob": 0.6018338127322521,
+        "goal_distribution": {
+          "1": 0.04,
+          "2": 0.04,
+          "3": 0.14,
+          "4": 0.04,
+          "5": 0.12,
+          "6": 0.16,
+          "7": 0.14,
+          "8": 0.08,
+          "9": 0.1,
+          "10": 0.04,
+          "11": 0.08,
+          "12": 0.02
+        },
+        "ml_data_weight": 0.95
+      },
+      "market_probs": {
+        "home_win_prob": 0.5829926410466066,
+        "away_win_prob": 0.4170073589533933,
+        "over_prob": 0.5427435387673957,
+        "under_prob": 0.4572564612326043,
+        "spread_home_cover_prob": 0.35527082119976705,
+        "total_line": 5.5,
+        "spread_line": -1.5,
+        "n_books_ml": 1,
+        "n_books_total": 1,
+        "n_books_spread": 1
+      },
+      "blended_probs": {
+        "home_win_prob": 0.5423844529961867,
+        "away_win_prob": 0.45761554700381335,
+        "over_prob": 0.5286675659351987,
+        "under_prob": 0.4713324340648013,
+        "home_cover_prob": 0.3685668414115407,
+        "away_cover_prob": 0.45761554700381335,
+        "expected_total": 6.268947686315024,
+        "model_confidence": 0.3,
+        "ml_data_weight": 0.95,
+        "effective_model_weight": 0.2711226659650572,
+        "ml_model_weight": 0.4824663200680437
+      },
+      "n_similar": 50,
+      "n_bets": 0,
+      "context_indicators": {
+        "fatigue": [
+          {
+            "team": "MIN",
+            "type": "B2B",
+            "severity": "medium"
+          },
+          {
+            "team": "MTL",
+            "type": "B2B",
+            "severity": "medium"
+          }
+        ],
+        "goalie": [
+          {
             "team": "MIN",
             "type": "cold",
             "value": 0.878,
             "severity": "negative"
           },
           {
-            "team": "ANA",
+            "team": "MTL",
             "type": "cold",
-            "value": 0.814,
+            "value": 0.885,
             "severity": "negative"
-          },
-          {
-            "team": "MIN",
-            "type": "advantage",
-            "value": 46.0,
-            "severity": "positive"
           }
         ],
         "injuries": [],
@@ -1084,37 +1089,37 @@
           "recent_quality_starts": 3
         },
         "away": {
-          "name": "Lukas Dostal",
-          "quality_score": 14.0,
-          "recent_save_pct": 0.814,
-          "recent_gaa": 4.79,
-          "recent_quality_starts": 1
+          "name": "Jacob Fowler",
+          "quality_score": 56.0,
+          "recent_save_pct": 0.885,
+          "recent_gaa": 3.02,
+          "recent_quality_starts": 4
         }
       },
       "team_splits": {
         "home": {
           "games": 10,
-          "wins": 5,
+          "wins": 6,
           "losses": 1,
-          "ot_losses": 4,
-          "win_pct": 0.5,
+          "ot_losses": 3,
+          "win_pct": 0.6,
           "goals_for": 32,
-          "goals_against": 29,
+          "goals_against": 27,
           "gf_pg": 3.2,
-          "ga_pg": 2.9,
-          "goal_diff": 0.3
+          "ga_pg": 2.7,
+          "goal_diff": 0.5
         },
         "away": {
           "games": 10,
-          "wins": 3,
-          "losses": 6,
+          "wins": 5,
+          "losses": 4,
           "ot_losses": 1,
-          "win_pct": 0.3,
-          "goals_for": 30,
-          "goals_against": 41,
-          "gf_pg": 3.0,
-          "ga_pg": 4.1,
-          "goal_diff": -1.1
+          "win_pct": 0.5,
+          "goals_for": 25,
+          "goals_against": 29,
+          "gf_pg": 2.5,
+          "ga_pg": 2.9,
+          "goal_diff": -0.4
         }
       },
       "injuries": {
@@ -1137,7 +1142,7 @@
         "home": {
           "xGF_per_60": 0.0,
           "xGA_per_60": 0.0,
-          "xGF_pct": 89.12446014919513,
+          "xGF_pct": 89.2594028693292,
           "corsi_pct": 50.0,
           "fenwick_pct": 50.0,
           "shooting_pct": 0.0,
@@ -1147,72 +1152,71 @@
         "away": {
           "xGF_per_60": 0.0,
           "xGA_per_60": 0.0,
-          "xGF_pct": 92.98418972332016,
+          "xGF_pct": 89.38172043010752,
           "corsi_pct": 50.0,
           "fenwick_pct": 50.0,
           "shooting_pct": 0.0,
           "save_pct": 0.9,
           "pdo": 100.0
         }
-      },
-      "started": true
+      }
     },
     {
-      "game": "CHI @ OTT",
-      "home": "OTT",
-      "away": "CHI",
-      "start_time": "2026-12-18T18:00:00Z",
+      "game": "DAL @ WPG",
+      "home": "WPG",
+      "away": "DAL",
+      "start_time": "2026-12-20T00:00:00Z",
       "model_probs": {
-        "home_win_prob": 0.7014338991576994,
-        "away_win_prob": 0.2985661008423006,
-        "expected_total": 6.605005949305193,
-        "over_prob": 0.5967727200422849,
-        "under_prob": 0.4032272799577151,
-        "home_cover_prob": 0.5425512557953593,
-        "away_cover_prob": 0.45744874420464066,
+        "home_win_prob": 0.4329822356290882,
+        "away_win_prob": 0.5670177643709118,
+        "expected_total": 6.052676248386981,
+        "over_prob": 0.534399061259523,
+        "under_prob": 0.46560093874047703,
+        "home_cover_prob": 0.4886870822014675,
+        "away_cover_prob": 0.5113129177985325,
         "total_line": 5.5,
-        "spread_line": -1.5,
+        "spread_line": 1.5,
         "n_games": 50,
-        "avg_similarity": 0.7218329489655022,
+        "avg_similarity": 0.7479731139922837,
         "confidence": 0.3,
-        "raw_confidence": 0.2904736003500743,
-        "raw_home_win_prob": 0.5638726062460782,
-        "raw_over_prob": 0.6452630651454693,
+        "raw_confidence": 0.33478324119244385,
+        "raw_home_win_prob": 0.48345854970679997,
+        "raw_over_prob": 0.5502974009084511,
         "goal_distribution": {
-          "1": 0.04,
+          "1": 0.02,
           "2": 0.02,
-          "3": 0.06,
-          "4": 0.06,
-          "5": 0.18,
-          "6": 0.08,
-          "7": 0.2,
+          "3": 0.12,
+          "4": 0.12,
+          "5": 0.2,
+          "6": 0.1,
+          "7": 0.18,
           "8": 0.12,
-          "9": 0.12,
-          "10": 0.04,
-          "11": 0.08
+          "9": 0.04,
+          "11": 0.06,
+          "15": 0.02
         },
         "ml_data_weight": 0.95
       },
       "market_probs": {
-        "home_win_prob": 0.7571884984025559,
-        "away_win_prob": 0.2428115015974441,
-        "over_prob": 0.5217391304347826,
-        "under_prob": 0.4782608695652174,
-        "spread_home_cover_prob": 0.551441114716549,
+        "home_win_prob": 0.43650793650793646,
+        "away_win_prob": 0.5634920634920635,
+        "over_prob": 0.5043297540699688,
+        "under_prob": 0.4956702459300312,
+        "spread_home_cover_prob": 0.6574752261956054,
         "total_line": 5.5,
-        "spread_line": -1.5,
+        "spread_line": 1.5,
         "n_books_ml": 1,
         "n_books_total": 1,
         "n_books_spread": 1
       },
       "blended_probs": {
-        "home_win_prob": 0.6881835189201267,
-        "away_win_prob": 0.31181648107987325,
-        "over_prob": 0.5213148107190729,
-        "under_prob": 0.47868518928092707,
-        "home_cover_prob": 0.5275997760255546,
-        "away_cover_prob": 0.31181648107987325,
-        "expected_total": 6.605005949305193,
+        "home_win_prob": 0.41325287923962595,
+        "away_win_prob": 0.586747120760374,
+        "over_prob": 0.4962779062840396,
+        "under_prob": 0.5037220937159603,
+        "home_cover_prob": 0.41325287923962595,
+        "away_cover_prob": 0.586747120760374,
+        "expected_total": 6.052676248386981,
         "model_confidence": 0.3,
         "ml_data_weight": 0.95,
         "effective_model_weight": 0.2711226659650572,
@@ -1224,15 +1228,9 @@
         "fatigue": [],
         "goalie": [
           {
-            "team": "CHI",
-            "type": "cold",
-            "value": 0.887,
-            "severity": "negative"
-          },
-          {
-            "team": "OTT",
+            "team": "DAL",
             "type": "advantage",
-            "value": 39.099999999999994,
+            "value": 16.1,
             "severity": "positive"
           }
         ],
@@ -1242,44 +1240,44 @@
       },
       "goalie_matchup": {
         "home": {
-          "name": "Linus Ullmark",
-          "quality_score": 76.3,
-          "recent_save_pct": 0.923,
-          "recent_gaa": 1.91,
-          "recent_quality_starts": 7
+          "name": "Stuart Skinner",
+          "quality_score": 43.5,
+          "recent_save_pct": 0.9,
+          "recent_gaa": 2.95,
+          "recent_quality_starts": 5
         },
         "away": {
-          "name": "Spencer Knight",
-          "quality_score": 37.2,
-          "recent_save_pct": 0.887,
-          "recent_gaa": 3.53,
-          "recent_quality_starts": 7
+          "name": "Jake Oettinger",
+          "quality_score": 59.6,
+          "recent_save_pct": 0.919,
+          "recent_gaa": 1.99,
+          "recent_quality_starts": 4
         }
       },
       "team_splits": {
         "home": {
           "games": 10,
-          "wins": 6,
+          "wins": 7,
           "losses": 2,
-          "ot_losses": 2,
-          "win_pct": 0.6,
-          "goals_for": 34,
-          "goals_against": 25,
-          "gf_pg": 3.4,
-          "ga_pg": 2.5,
-          "goal_diff": 0.9
+          "ot_losses": 1,
+          "win_pct": 0.7,
+          "goals_for": 38,
+          "goals_against": 27,
+          "gf_pg": 3.8,
+          "ga_pg": 2.7,
+          "goal_diff": 1.1
         },
         "away": {
           "games": 10,
-          "wins": 4,
-          "losses": 6,
-          "ot_losses": 0,
-          "win_pct": 0.4,
-          "goals_for": 24,
-          "goals_against": 41,
-          "gf_pg": 2.4,
-          "ga_pg": 4.1,
-          "goal_diff": -1.7
+          "wins": 6,
+          "losses": 3,
+          "ot_losses": 1,
+          "win_pct": 0.6,
+          "goals_for": 35,
+          "goals_against": 31,
+          "gf_pg": 3.5,
+          "ga_pg": 3.1,
+          "goal_diff": 0.4
         }
       },
       "injuries": {
@@ -1302,7 +1300,7 @@
         "home": {
           "xGF_per_60": 0.0,
           "xGA_per_60": 0.0,
-          "xGF_pct": 87.96755295178009,
+          "xGF_pct": 92.68991877687529,
           "corsi_pct": 50.0,
           "fenwick_pct": 50.0,
           "shooting_pct": 0.0,
@@ -1312,131 +1310,188 @@
         "away": {
           "xGF_per_60": 0.0,
           "xGA_per_60": 0.0,
-          "xGF_pct": 85.95375722543352,
+          "xGF_pct": 92.54278728606357,
           "corsi_pct": 50.0,
           "fenwick_pct": 50.0,
           "shooting_pct": 0.0,
           "save_pct": 0.9,
           "pdo": 100.0
         }
-      },
-      "started": true
-    }
-  ],
-  "recommendations": [
-    {
-      "game": "DET @ PHI",
-      "bet_type": "Moneyline",
-      "pick": "DET ML",
-      "book": "espnbet",
-      "odds": 130,
-      "ev": 0.07983254888474778,
-      "roi": 0.15966509776949556,
-      "edge": 0.0694196077258677,
-      "true_prob": 0.5042022164215199,
-      "implied_prob": 0.43478260869565216,
-      "american_odds": 130,
-      "decimal_odds": 2.3,
-      "stake": 0.5,
-      "profit_if_win": 0.6499999999999999,
-      "loss_if_lose": 0.5,
-      "is_positive_ev": true,
-      "confidence": 0.95,
-      "kelly_fraction": 0.030704826494133766,
-      "kelly_stake": 3.07,
-      "all_book_odds": [
-        {
-          "book": "espnbet",
-          "odds": 130
-        },
-        {
-          "book": "betanysports",
-          "odds": 130
-        },
-        {
-          "book": "betus",
-          "odds": 129
-        },
-        {
-          "book": "lowvig",
-          "odds": 126
-        },
-        {
-          "book": "betonlineag",
-          "odds": 126
-        },
-        {
-          "book": "fanduel",
-          "odds": 126
-        },
-        {
-          "book": "betmgm",
-          "odds": 125
-        },
-        {
-          "book": "ballybet",
-          "odds": 125
-        },
-        {
-          "book": "betrivers",
-          "odds": 125
-        },
-        {
-          "book": "betparx",
-          "odds": 125
-        },
-        {
-          "book": "hardrockbet",
-          "odds": 125
-        },
-        {
-          "book": "bovada",
-          "odds": 125
-        },
-        {
-          "book": "mybookieag",
-          "odds": 125
-        },
-        {
-          "book": "fliff",
-          "odds": 125
-        },
-        {
-          "book": "draftkings",
-          "odds": 124
-        },
-        {
-          "book": "betwhale",
-          "odds": 118
-        }
-      ]
-    }
-  ],
-  "parlays": [],
-  "quota_info": {
-    "total_keys": 3,
-    "total_remaining": 1278,
-    "total_used": 222,
-    "keys": [
-      {
-        "index": 0,
-        "used": 222,
-        "remaining": 278,
-        "last_updated": "2026-12-19T00:56:19.479620"
-      },
-      {
-        "index": 1,
-        "used": 0,
-        "remaining": 500,
-        "last_updated": "Never"
-      },
-      {
-        "index": 2,
-        "used": 0,
-        "remaining": 500,
-        "last_updated": "Never"
       }
-    ]
-  },
-  "slate_date": "2026-12-18"
+    },
+    {
+      "game": "SJS @ VAN",
+      "home": "VAN",
+      "away": "SJS",
+      "start_time": "2026-12-20T03:00:00Z",
+      "model_probs": {
+        "home_win_prob": 0.45541623016326505,
+        "away_win_prob": 0.544583769836735,
+        "expected_total": 6.545751376392646,
+        "over_prob": 0.48719722219776523,
+        "under_prob": 0.5128027778022348,
+        "home_cover_prob": 0.462346520485994,
+        "away_cover_prob": 0.537653479514006,
+        "total_line": 6.5,
+        "spread_line": 1.5,
+        "n_games": 50,
+        "avg_similarity": 0.6957983472700477,
+        "confidence": 0.3,
+        "raw_confidence": 0.26582264197815286,
+        "raw_home_win_prob": 0.4426301805102295,
+        "raw_over_prob": 0.48049335517030667,
+        "goal_distribution": {
+          "3": 0.1,
+          "4": 0.04,
+          "5": 0.2,
+          "6": 0.18,
+          "7": 0.22,
+          "8": 0.04,
+          "9": 0.14,
+          "10": 0.04,
+          "11": 0.02,
+          "13": 0.02
+        },
+        "ml_data_weight": 0.95
+      },
+      "market_probs": {
+        "home_win_prob": 0.4066302458405761,
+        "away_win_prob": 0.593369754159424,
+        "over_prob": 0.551441114716549,
+        "under_prob": 0.448558885283451,
+        "spread_home_cover_prob": 0.6037569709421778,
+        "total_line": 6.5,
+        "spread_line": 1.5,
+        "n_books_ml": 1,
+        "n_books_total": 1,
+        "n_books_spread": 1
+      },
+      "blended_probs": {
+        "home_win_prob": 0.4084607191034722,
+        "away_win_prob": 0.5915392808965279,
+        "over_prob": 0.5144979720407521,
+        "under_prob": 0.4855020279592479,
+        "home_cover_prob": 0.4084607191034722,
+        "away_cover_prob": 0.5915392808965279,
+        "expected_total": 6.545751376392646,
+        "model_confidence": 0.3,
+        "ml_data_weight": 0.95,
+        "effective_model_weight": 0.2711226659650572,
+        "ml_model_weight": 0.4824663200680437
+      },
+      "n_similar": 50,
+      "n_bets": 0,
+      "context_indicators": {
+        "fatigue": [],
+        "goalie": [
+          {
+            "team": "VAN",
+            "type": "cold",
+            "value": 0.864,
+            "severity": "negative"
+          },
+          {
+            "team": "SJS",
+            "type": "cold",
+            "value": 0.883,
+            "severity": "negative"
+          }
+        ],
+        "injuries": [],
+        "splits": [
+          {
+            "team": "VAN",
+            "type": "weak_home",
+            "value": 0.1,
+            "severity": "negative"
+          }
+        ],
+        "advanced": []
+      },
+      "goalie_matchup": {
+        "home": {
+          "name": "Leevi Meril\u00e4inen",
+          "quality_score": 30.5,
+          "recent_save_pct": 0.864,
+          "recent_gaa": 4.1,
+          "recent_quality_starts": 2
+        },
+        "away": {
+          "name": "Yaroslav Askarov",
+          "quality_score": 39.6,
+          "recent_save_pct": 0.883,
+          "recent_gaa": 3.5,
+          "recent_quality_starts": 5
+        }
+      },
+      "team_splits": {
+        "home": {
+          "games": 10,
+          "wins": 1,
+          "losses": 8,
+          "ot_losses": 1,
+          "win_pct": 0.1,
+          "goals_for": 24,
+          "goals_against": 46,
+          "gf_pg": 2.4,
+          "ga_pg": 4.6,
+          "goal_diff": -2.2
+        },
+        "away": {
+          "games": 10,
+          "wins": 3,
+          "losses": 6,
+          "ot_losses": 1,
+          "win_pct": 0.3,
+          "goals_for": 29,
+          "goals_against": 51,
+          "gf_pg": 2.9,
+          "ga_pg": 5.1,
+          "goal_diff": -2.2
+        }
+      },
+      "injuries": {
+        "home": {
+          "impact_score": 0,
+          "key_injuries": [],
+          "total_injuries": 0,
+          "positions_affected": {},
+          "injury_details": []
+        },
+        "away": {
+          "impact_score": 0,
+          "key_injuries": [],
+          "total_injuries": 0,
+          "positions_affected": {},
+          "injury_details": []
+        }
+      },
+      "advanced_stats": {
+        "home": {
+          "xGF_per_60": 0.0,
+          "xGA_per_60": 0.0,
+          "xGF_pct": 90.88132635253055,
+          "corsi_pct": 50.0,
+          "fenwick_pct": 50.0,
+          "shooting_pct": 0.0,
+          "save_pct": 0.9,
+          "pdo": 100.0
+        },
+        "away": {
+          "xGF_per_60": 0.0,
+          "xGA_per_60": 0.0,
+          "xGF_pct": 87.37541528239203,
+          "corsi_pct": 50.0,
+          "fenwick_pct": 50.0,
+          "shooting_pct": 0.0,
+          "save_pct": 0.9,
+          "pdo": 100.0
+        }
+      }
+    }
+  ],
+  "recommendations": [],
+  "parlays": [],
+  "quota_info": null,
+  "slate_date": "2026-12-19"
 }
