@@ -9,6 +9,10 @@ Without --game it serves 2026-11-13 at Lakehead (files in out/); with a game
 settings file it reads that game's videos and out/<id>/pN_shots.csv and saves
 to out/<id>/shot_marks.json.
 
+A game nobody tracked has no shots to mark: --log serves log.html instead, where the shots
+are added while watching, and saves them to out/<id>/shot_log.json (clock from
+out/<id>/clock_path_pN.csv when there is one). --port N to run beside another game.
+
 Serves the page, the three period videos (with byte ranges, so the browser can
 seek), the tracked shots, and saves marks to out/shot_marks.json on every
 change. Only listens on 127.0.0.1.
@@ -34,6 +38,17 @@ OPP = "Lakehead"
 
 
 SHOTS_DIR = ROOT / "out"
+LOG = False
+PORT = 8765
+
+
+def game_info():
+    clock = {}
+    for p in VIDEOS:
+        f = SHOTS_DIR / f"clock_path_p{p}.csv"
+        if f.exists():
+            clock[p] = [float(r["clock"]) for r in csv.DictReader(open(f))]
+    return {"game": GAME, "opp": OPP, "periods": [int(p) for p in sorted(VIDEOS)], "clock": clock}
 
 
 def shots():
@@ -60,10 +75,12 @@ class H(BaseHTTPRequestHandler):
 
     def do_GET(self):
         if self.path in ("/", "/index.html"):
-            return self._send(200, (HERE / "marks.html").read_bytes(), "text/html; charset=utf-8")
+            return self._send(200, (HERE / ("log.html" if LOG else "marks.html")).read_bytes(), "text/html; charset=utf-8")
+        if LOG and self.path == "/game":
+            return self._send(200, json.dumps(game_info()).encode(), "application/json")
         if self.path == "/shots":
             return self._send(200, json.dumps({"game": GAME, "opp": OPP, "shots": shots()}).encode(), "application/json")
-        if self.path == "/marks":
+        if self.path == ("/log" if LOG else "/marks"):
             body = MARKS.read_bytes() if MARKS.exists() else b"{}"
             return self._send(200, body, "application/json")
         m = re.fullmatch(r"/video/(\d)", self.path)
@@ -108,7 +125,7 @@ class H(BaseHTTPRequestHandler):
                 pass
 
     def do_POST(self):
-        if self.path != "/marks":
+        if self.path != ("/log" if LOG else "/marks"):
             return self._send(404, b"not found", "text/plain")
         data = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
         data["_saved"] = time.strftime("%Y-%m-%d %H:%M:%S")
@@ -128,5 +145,9 @@ if __name__ == "__main__":
         GAME = cfg["id"].replace("_", " ")
         words = cfg["id"].split("_")       # e.g. 2026-10-23_vs_TMU_hd -> TMU
         OPP = cfg.get("opp") or next((words[i + 1] for i, w in enumerate(words[:-1]) if w in ("vs", "at")), "them")
-    print("shot marker on http://localhost:8765  (marks -> %s)" % MARKS, flush=True)
-    ThreadingHTTPServer(("127.0.0.1", 8765), H).serve_forever()
+    if "--log" in sys.argv:
+        LOG, MARKS = True, SHOTS_DIR / "shot_log.json"
+    if "--port" in sys.argv:
+        PORT = int(sys.argv[sys.argv.index("--port") + 1])
+    print("shot marker on http://localhost:%d  (marks -> %s)" % (PORT, MARKS), flush=True)
+    ThreadingHTTPServer(("127.0.0.1", PORT), H).serve_forever()

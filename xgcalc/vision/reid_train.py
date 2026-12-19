@@ -137,13 +137,19 @@ def main():
     ap.add_argument("--no-reads", action="store_true", help="v1: tracks only, no number labels")
     ap.add_argument("--players", default="players", help="players file stem, e.g. players_fixed2 (teams)")
     ap.add_argument("--tag", default="", help="suffix for the model and embedding files")
+    ap.add_argument("--init", help="start from this model (.pt) instead of the Kinetics backbone")
+    ap.add_argument("--hold-secs", type=float, nargs=2, metavar=("S0", "S1"),
+                    help="keep the reads of this stretch out of training (a one-period game) and score naming on it")
     a = ap.parse_args()
     dev = "mps" if torch.backends.mps.is_available() else "cpu"
     torch.manual_seed(0)
     np.random.seed(0)
 
     data = {p: load(a.out, p, a.crops, a.t1, a.reads, a.crops_name, a.players) for p in a.periods}
-    net = backbone().to(dev)
+    net = backbone()
+    if a.init:
+        net.load_state_dict(torch.load(a.init, map_location="cpu"))
+    net = net.to(dev)
     for p, (img, crops, s, best) in data.items():
         a0, n = auc(seg_means(embed(net, img, dev), crops), s, best)
         print(f"P{p} before training: same-number AUC {a0:.3f} ({n} same-number pairs)", flush=True)
@@ -165,6 +171,8 @@ def main():
                 continue
             idx, ss = pools[p]
             for g, n in best.items():
+                if a.hold_secs and a.hold_secs[0] <= ss_mid(s, g) < a.hold_secs[1]:
+                    continue
                 if g in idx:
                     ident.setdefault((ss.team[g], n), []).append((p, g))
         ident = {k: v for k, v in ident.items() if len(v) >= 2}
@@ -193,8 +201,36 @@ def main():
         a1, n = auc(means, s, best)
         held = " (reads held out)" if p == a.hold else ""
         print(f"P{p} after training: same-number AUC {a1:.3f} ({n} same-number pairs){held}", flush=True)
+        if a.hold_secs:
+            held_naming(means, s, best, *a.hold_secs)
         segs = np.array(sorted(means))
         np.savez(f"{a.out}/reid_emb{a.tag}_p{p}.npz", seg=segs, emb=np.stack([means[g] for g in segs]))
+
+
+def ss_mid(s, g):
+    return (s.s0[g] + s.s1[g]) / 2
+
+
+def held_naming(means, s, best, lo, hi):
+    """UofT pieces read inside the held-out stretch, named by look alone from the looks outside it."""
+    us = [g for g in best.index if g in means and s.team[g] == "us"]
+    held = [g for g in us if lo <= ss_mid(s, g) < hi]
+    look = {}
+    for g in us:
+        if g not in held:
+            look.setdefault(best[g], []).append(means[g])
+    nums = sorted(look)
+    L = np.stack([np.mean(look[n], 0) / np.linalg.norm(np.mean(look[n], 0)) for n in nums])
+    held = [g for g in held if best[g] in look]
+    if not held:
+        return
+    S = np.stack([means[g] for g in held]) @ L.T
+    top = np.argsort(-S, 1)
+    t = [best[g] for g in held]
+    r1 = np.mean([nums[k[0]] == x for k, x in zip(top, t)])
+    r3 = np.mean([x in [nums[j] for j in k[:3]] for k, x in zip(top, t)])
+    print(f"held-out stretch {lo:.0f}-{hi:.0f} s: {len(held)} UofT read pieces named by look alone among "
+          f"{len(nums)} numbers: right {r1:.0%}, in the top 3 {r3:.0%}", flush=True)
 
 
 def contrast(net, img_rows, lab, neg, dev):

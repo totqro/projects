@@ -41,6 +41,8 @@ carries: an event in a team's offensive zone sits at the end it attacks.
 import math
 from datetime import date
 
+from .nhl_toi import clean_shifts
+
 GOAL_LINE_X = 89.0
 BLUE_LINE_X = 25.0
 PULL_TIME_SECONDS = 3000  # same rule as clean.py
@@ -123,16 +125,11 @@ def _age(birth, game_date):
 class _Shifts:
     """Who was on the ice at a given (period, second), and for how long."""
 
-    def __init__(self, shifts, goalies):
-        self.by_period = {}
-        for s in shifts:
-            if s.get("typeCode") != 517 or not s.get("startTime") or not s.get("endTime"):
-                continue
-            t0, t1 = _mmss(s["startTime"]), _mmss(s["endTime"])
-            if t1 <= t0:
-                continue
-            self.by_period.setdefault(s["period"], []).append(
-                (t0, t1, s["playerId"], s["teamId"], s["playerId"] in goalies))
+    def __init__(self, shifts_doc, goalies):
+        # clean_shifts merges a player's repeated and overlapping rows, so
+        # nobody is on the ice twice.
+        self.by_period = {p: [(t0, t1, pid, team, pid in goalies) for t0, t1, pid, team in rows]
+                          for p, rows in clean_shifts(shifts_doc).items()}
         self.ok = bool(self.by_period)
 
     def on_ice(self, period, t):
@@ -157,7 +154,7 @@ def game_shots(pbp, shifts_doc, bios):
     roster = {r["playerId"]: r for r in pbp.get("rosterSpots", [])}
     team_of = {pid: r["teamId"] for pid, r in roster.items()}
     goalies = {pid for pid, r in roster.items() if r.get("positionCode") == "G"}
-    shifts = _Shifts((shifts_doc or {}).get("data", []), goalies)
+    shifts = _Shifts(shifts_doc, goalies)
 
     plays = [x for x in pbp.get("plays", [])
              if x["periodDescriptor"].get("periodType") != "SO"]
@@ -190,9 +187,18 @@ def game_shots(pbp, shifts_doc, bios):
     rows = []
     home_goals = away_goals = 0
     last_fac_g = 0
+    last_fac = None                 # the last faceoff, for its zone
+    strength, strength_since = None, 0
     for i, e in enumerate(ev):
         if e["code"] == "FAC":
             last_fac_g = e["g"]
+            last_fac = e
+        # When the strength last changed (a penalty began or ran out, a goalie left).
+        sc = e["raw"].get("situationCode")
+        if i == 0 or ev[i - 1]["p"] != e["p"]:
+            strength, strength_since = sc, (e["p"] - 1) * 1200
+        elif sc and sc != strength:
+            strength, strength_since = sc, e["g"]
         if e["code"] not in ("GOAL", "SHOT", "MISS", "BLOCK"):
             continue
         d, x = e["d"], e["raw"]
@@ -268,6 +274,17 @@ def game_shots(pbp, shifts_doc, bios):
             if since_non_oz is not None and since_won is not None:
                 break
 
+        # The shooting team's attempts in the 10 s before this one: a flurry.
+        flurry = 0
+        for j in range(i - 1, -1, -1):
+            q = ev[j]
+            if q["p"] != e["p"] or e["t"] - q["t"] > 10:
+                break
+            flurry += q["team"] == team and q["code"] in ("SHOT", "MISS", "BLOCK")
+        fac_zone = "NONE"
+        if last_fac is not None and last_fac["p"] == e["p"] and last_fac["x"] is not None:
+            fac_zone = _zone(float(last_fac["x"]) * sign)
+
         # --- shooter, goalie and the people on the ice -------------------------
         shooter = d.get("scoringPlayerId") or d.get("shootingPlayerId")
         bio = bios.get(shooter, {})
@@ -279,6 +296,11 @@ def game_shots(pbp, shifts_doc, bios):
         mine = [r for r in on if r[1] == team and not r[2]]
         theirs = [r for r in on if r[1] != team and not r[2]]
         shooter_shift = next((r[3] for r in mine if r[0] == shooter), None)
+
+        def forwards(side):
+            if not shifts.ok:
+                return None
+            return sum((roster.get(r[0]) or {}).get("positionCode") in ("C", "L", "R") for r in side)
 
         def mean(v):
             return round(sum(v) / len(v), 1) if v else None
@@ -322,6 +344,11 @@ def game_shots(pbp, shifts_doc, bios):
             "lateral_dy": (ya - py) if py is not None else None,
             "crossed_middle": int(py is not None and dt is not None and dt <= 3
                                   and ya * py < 0 and abs(ya - py) >= 10),
+            # --- beyond MoneyPuck: context ---
+            "last_faceoff_zone": fac_zone,
+            "secs_since_strength_change": e["g"] - strength_since,
+            "team_shots_last10": flurry,
+            "fwd_on_ice": forwards(mine), "def_fwd_on_ice": forwards(theirs),
             # strength
             "is_home": int(is_home), "shooting_skaters": sk, "defending_skaters": opp_sk,
             "skater_differential": sk - opp_sk, "strength_state": f"{sk}v{opp_sk}",

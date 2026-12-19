@@ -51,8 +51,13 @@ ODD_C = 0.5          # per second, any formation but 3F 2D when the strength is 
 PEN_S = {"minor": 120, "double": 240, "major": 300}
 
 
-def load(path, players):
-    z = np.load(path)
+def load(path, players, hub=0.0):
+    """hub: a look built from a few blurry crops is like everyone's blurry crops and soaks up their
+    time, so each number's likeness loses hub x how far its mean over all chains is above average."""
+    z = dict(np.load(path))
+    if hub:
+        m = z["sims"].mean(0)
+        z["sims"] = z["sims"] - hub * (m - m.mean())
     nums = list(z["numbers"])
     P = {n: i for i, n in enumerate(players)}
     return dict(chain=z["chain"], nums=nums, col=np.array([P.get(n, -1) for n in nums]), sims=z["sims"],
@@ -151,6 +156,21 @@ def skaters(backup, folder):
     return out
 
 
+def board_skaters(backup, clock_csv, t0, t1):
+    """The same from an arena scoreboard: the setup file's board_pens (period clock at the call and at
+    the end) on the clock path (arena_clock.py): (ours, theirs, share of each second the clock ran)."""
+    import json
+    c = pd.read_csv(clock_csv)
+    sec = c.sec.astype(int)
+    left = c.groupby(sec).clock.mean().reindex(range(t0, t1)).ffill().bfill().values
+    run = c.groupby(sec).run.mean().reindex(range(t0, t1), fill_value=0).values
+    us, them = np.full(t1 - t0, 5), np.full(t1 - t0, 5)
+    for x in json.load(open(backup)).get("board_pens", []):
+        on = (left < x["from"]) & (left >= x["to"])
+        (us if x["team"] == "us" else them)[on] -= 1
+    return np.maximum(us, 3), np.maximum(them, 3), run
+
+
 def form_cost(us, them, off_c):
     """seconds x FORMS cost, all finite (nothing is forced): 0 for the formations the known
     strength plays, off_c for the rest (a penalty ends early on a goal, a late tap, an empty net)."""
@@ -221,11 +241,13 @@ def main():
     ap.add_argument("--changes", nargs="*")
     ap.add_argument("--clock-dir")
     ap.add_argument("--periods", type=int, nargs="*")
+    ap.add_argument("--clock-csv", nargs="*", help="per soft file: arena scoreboard clock path (game without a tracker backup)")
     ap.add_argument("--out", nargs="*")
     ap.add_argument("--onice", nargs="*")
     ap.add_argument("--tune", action="store_true")
     ap.add_argument("--no-strength", action="store_true",
                     help="ignore the backup's penalties (as on a game with no backup): every formation open, ODD_C a second")
+    ap.add_argument("--hub", type=float, default=0.0, help="discount for looks that are like everybody (0 off, 1 full)")
     ap.add_argument("--off-c", type=float, default=OFF_C)
     ap.add_argument("--odd-c", type=float, default=ODD_C)
     ap.add_argument("--w", type=float, nargs=7, default=[TAU, RHO, EPS, GAMMA, C0, C1, LINE_B],
@@ -241,11 +263,14 @@ def main():
 
     data = []
     for k, f in enumerate(a.soft):
-        z = load(f, players)
+        z = load(f, players, a.hub)
         t0, t1 = int(z["sec_t"].min()), int(z["sec_t"].max()) + 1
         tr = truth(pd.read_csv(a.changes[k]), t0, t1) if a.changes else None
         wt = game_clock(a.backup, a.clock_dir, a.periods[k], t0, t1) if a.clock_dir else None
-        if a.clock_dir and not a.no_strength:
+        if a.clock_csv:
+            us, them, wt = board_skaters(a.backup, a.clock_csv[k], t0, t1)
+            fc = flat_cost(t1 - t0, a.odd_c) if a.no_strength else form_cost(us, them, a.off_c)
+        elif a.clock_dir and not a.no_strength:
             us, them = skaters(a.backup, a.clock_dir)[a.periods[k]]
             fc = form_cost(us[t0:t1], them[t0:t1], a.off_c)
         else:
